@@ -4,7 +4,7 @@
 
 ## Disk kimlikleri ve yetki
 
-Hyper-V’de sistem diski SCSI 0, yuva 0’dadır. Dört ayrı laboratuvar VHDX’i SCSI 0, yuva 10–13’e bağlandı. Ubuntu’da `lsblk -b -o NAME,TYPE,SIZE,HCTL,MODEL,FSTYPE,MOUNTPOINT` çıktısında aşağıdaki dört kimlik doğrulandı. Sistem kökü 24 GiB disktedir.
+Bu disk düzeni önceki `DepoLab-Ubuntu` konuğunda doğrulandı. `DepoLab-Ubuntu-Yeni` için kurulum, yönetici erişimi ve dört bağımsız deney diskinin kimliği ayrıca doğrulanmalıdır. Deney betiği SCSI 0 yuva 0’daki 24 GiB sistem diski ve yuva 10–13’teki aşağıdaki laboratuvar disklerini bekler.
 
 | VHDX | Ubuntu HCTL | Bayt | Deney dosya sistemi etiketi |
 |---|---|---:|---|
@@ -31,7 +31,7 @@ fio işi her koşulda 128 MiB adres alanı, 128 KiB blok, `libaio`, doğrudan G/
 
 Yeniden kurma hızı ölçüm pencerelerinde yalnızca ilgili md dizisinde sınırlandırılır. fio’nun öncesinde ve sonrasında `recover` doğrulanır ve `/proc/mdstat` ile ilerleme değerleri kaydedilir. Kurtarma pencereyi kapsamazsa seri hata verir. Sınır kaldırıldıktan sonra tam kurulum ve veri bütünlüğü yeniden doğrulanır.
 
-LVM karşılaştırmasında aynı origin LV üzerinde aynı yazma işi kullanılır. 128 MiB fio alanı ve küçük doğrulama bloğu 256 MiB snapshot COW ayrımına sığar. Baseline ve snapshot sırası dönüşümlüdür. Kaynağa yeni veri yazılıp snapshot’tan eski veri okunur ve COW doluluğu kontrol edilir.
+LVM karşılaştırmasında aynı origin LV üzerinde aynı yazma işi kullanılır. 128 MiB fio alanı ve küçük doğrulama bloğu 256 MiB snapshot COW ayrımına sığar. Baseline ve snapshot sırası dönüşümlüdür. Kaynağa yeni veri yazılıp snapshot’tan eski veri okunur ve COW doluluğu kontrol edilir. Betik `lvconvert --merge` ile snapshot’ı birleştirir, birleşmenin tamamlandığını ve origin üzerinde eski bloğun geri geldiğini doğrular. Bu adımın Ubuntu konuğunda çalıştırılması bekliyor.
 
 Tam seri elde edildiğinde `python tools/katalog-analizi.py <kanıt-dizini> <grafik-dizini>` çalıştır. Analiz fio JSON’dan MiB/s, IOPS ve ortalama gecikmeyi çıkarır. Örnek standart sapma ile yüzde değişimi hesaplar. Negatif aktarım hızı değişimi performans düşüşünü, pozitif gecikme değişimi gecikme artışını gösterir. Analiz grafikleri için Matplotlib gerekir.
 

@@ -1,10 +1,12 @@
 # RAID ve LVM Laboratuvarı
 
-İşletim Sistemleri dönem projesi. Windows’ta tarayıcıdan blok dağılımını ve arıza sonuçlarını incele. Ubuntu sanal makinesinde aynı kavramları disk imajları üzerinde uygula.
+BMU1301 İşletim Sistemleri dönem projesi. Katalog 003, Dosya Sistemi / Depolama, 3 yıldız, H12–H13. Windows’ta tarayıcıdan blok dağılımını ve arıza sonuçlarını incele. Ubuntu sanal makinesinde aynı kavramları disk imajları üzerinde uygula.
+
+Ubuntu’da RAID 0, RAID 1, RAID 5 ve LVM genişletme için beşer tekrar tamamlandı. [Ölçüm özeti](sonuclar/olcum-ozeti.csv) ve [grafikler](sonuclar/olcumler.png) bu 20 deneye dayanır. RAID 10, canlı yeniden kurma, fio ve snapshot geri yükleme için ayrıcalıklı konuk doğrulaması bekliyor. Deney düzeni ve güvenlik kontrolleri [KATALOG_003.md](KATALOG_003.md) dosyasında.
 
 ## Hızlı başlangıç
 
-ZIP’i çıkarıp `BASLAT.bat` dosyasına çift tıkla. Arşiv Windows x64 ve Python 3.13 için çevrimdışı Flask paketlerini içerir. Başlatıcı çalışan Flask sayfasını açar veya sunucuyu başlatır. Flask kullanılamazsa `DEMO_YEDEK/SIMULASYON.html` dosyası Python ve internet gerektirmeden açılır.
+Windows x64 teslim paketinde `BASLAT.bat`, Python 3.13 ve paketle gelen çevrimdışı Flask bağımlılıklarıyla çalışır. GitHub kopyasında aşağıdaki Python kurulum adımlarını izle. `DEMO_YEDEK/SIMULASYON.html` her iki kopyada da Python ve internet gerektirmeden açılır.
 
 - [Projeyi öğren](PROJEYI_OGREN.md)
 - [Teslim kontrolü](TESLIM_KONTROL.md)

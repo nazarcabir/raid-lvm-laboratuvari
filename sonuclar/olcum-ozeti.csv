@@ -1,0 +1,16 @@
+condition,metric,n,mean,sample_sd
+RAID0,capacity_bytes,5,266338304.000000,0.000000
+RAID0,duration_seconds,5,0.316000,0.038471
+RAID0,guest_cpu_seconds,5,0.456000,0.052726
+RAID1,capacity_bytes,5,133169152.000000,0.000000
+RAID1,duration_seconds,5,1.506000,0.045607
+RAID1,guest_cpu_seconds,5,0.824000,0.047223
+RAID5,capacity_bytes,5,266338304.000000,0.000000
+RAID5,duration_seconds,5,1.674000,0.060249
+RAID5,guest_cpu_seconds,5,1.346000,0.016733
+LVM,capacity_bytes,5,134217728.000000,0.000000
+LVM,duration_seconds,5,0.602000,0.014832
+LVM,guest_cpu_seconds,5,0.704000,0.023022
+LVM,lv_before_bytes,5,67108864.000000,0.000000
+LVM,ext4_before_bytes,5,58675200.000000,0.000000
+LVM,ext4_after_bytes,5,125784064.000000,0.000000

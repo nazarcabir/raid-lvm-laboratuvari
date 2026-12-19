@@ -16,3 +16,10 @@ wheels/
 id_ed25519*
 depolab-*-ed25519*
 depolab-known-hosts
+
+# Yerel akademik teslimler ve ortam kayıtları
+/TESLIM/
+/BMU1301_24080410036/
+/DEVAM_DURUMU.md
+/NIHAI_DENETIM_RAPORU.md
+/TEST_RAPORU.md
