@@ -33,4 +33,8 @@ Bu 20 oturum VM’ye önceden kurulan ayrıcalıklı çalıştırıcıyla yürü
 | RAID 5 | 5 | 266338304 ± 0 | 1.674 ± 0.060 |
 | LVM | 5 | 134217728 ± 0 | 0.602 ± 0.015 |
 
-Node.js modeli, yerel Flask ve çevrimdışı HTML üzerinden Edge testi ve Bash sözdizimi geçti. Ölçüm kapsamı ve görev tablosu Word/PDF raporunda, kaynak ve ham çıktılar teslim paketindedir. Katalog numarası, grup, zorluk, katalog görevleri ve teslim/sunum tarihleri teyit bekliyor. İki performans ölçümünün özeti TEST_RAPORU.md dosyasındadır.
+Katalog 003, Dosya Sistemi / Depolama, 3 yıldız, H12–H13. Grup ve kesin teslim/sunum tarihleri teyit bekliyor. [Katalog deney planı](KATALOG_003.md)
+
+Tablodaki süreler deneyin duvar saati süreleridir. fio sıralı okuma ve yazma hızı, IOPS ve gecikme ölçümleri için ayrı sonuçlar gerekir. RAID 10, etkin yeniden kurma ve LVM snapshot geri yükleme de Ubuntu yönetici erişiminden sonra doğrulanacaktır. Özgün sonuçlar [ham CSV](sonuclar/ham-olcumler.csv) ve [ölçüm grafiğinde](sonuclar/olcumler.png) bulunur.
+
+Bu oturumda Node.js model testi, Flask sayfa ve statik dosya istekleri, Bash ve Python sözdizimi kontrolleri geçti.
