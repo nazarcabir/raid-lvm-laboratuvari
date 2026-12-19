@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAID ve LVM Laboratuvarı</title>
+<style>
+:root { font: 16px/1.55 system-ui,sans-serif; color: #172a39; background: #edf3f6; }
+* { box-sizing: border-box; }
+main { max-width: 940px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,p { margin: 0 0 .75rem; }
+section { background: white; border: 1px solid #c9d7df; border-radius: 12px; padding: 1.2rem; margin: 1rem 0; }
+button { font: inherit; padding: .45rem .7rem; margin: 0 .3rem .65rem 0; border: 1px solid #517385; border-radius: 6px; color: inherit; background: white; cursor: pointer; }
+button[aria-pressed=true], #fail:enabled, #extend:enabled { background: #14596a; color: white; }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible { outline: 3px solid #b96816; outline-offset: 2px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: .65rem; margin: .75rem 0; }
+.cards > div, pre { background: #eef4f8; padding: .8rem; border-radius: 7px; }
+.block { display: block; margin-top: .35rem; padding: .3rem .5rem; border-radius: 4px; background: #cde8f6; }
+.parity { background: #ffe2a4; }
+.offline { background: #f5d5d5; }
+#result { font-weight: 650; }
+.note { color: #425a6a; }
+progress { width: 100%; accent-color: #14596a; }
+pre { overflow: auto; margin-bottom: 0; }
+
+</style>
+
+</head>
+<body><main>
+<header><h1>RAID ve LVM Laboratuvarı</h1>
+<p>Bloklar, arızalar ve kapasiteler görsel simülasyona aittir.</p></header>
+<section>
+<h2>RAID disk dizisi</h2>
+<div id="levels" role="group" aria-label="RAID seviyesi">
+<button data-level="0" aria-pressed="true">RAID 0</button>
+<button data-level="1" aria-pressed="false">RAID 1</button>
+<button data-level="5" aria-pressed="false">RAID 5</button>
+<button data-level="10" aria-pressed="false">RAID 10</button>
+</div>
+<p id="description"></p><p id="capacity"></p>
+<div id="disks" class="cards"></div>
+<p>Harf = veri bloğu · P = eşlik bloğu</p>
+<button id="fail">Disk 1 arızasını simüle et</button>
+<button id="reset">Arızayı sıfırla</button>
+<button id="rebuild">Yedek üye ekle</button>
+<button id="finish-rebuild">Yeniden kurmayı tamamla</button>
+<p id="result" role="status"></p>
+</section>
+<section>
+<h2>LVM kapasite havuzu</h2>
+<div class="cards">
+<div><strong>PV · Fiziksel birim</strong><p>Her biri 128 MiB olan iki fiziksel birim.</p></div>
+<div><strong>VG · Birim grubu</strong><p>PV’lerden oluşan alan havuzu.</p><p id="vg"></p></div>
+<div><strong>LV · Mantıksal birim</strong><p>VG’den ayrılan blok aygıtı.</p>
+<progress id="bar" value="64" max="256" aria-label="Ayrılan alan"></progress><p id="lv" role="status"></p></div>
+</div>
+<button id="extend">LV’yi 64 MiB genişlet</button>
+<button id="undo">LVM’yi sıfırla</button>
+<p class="note">Örnek hesap metadata alanını içermez. Gerçek deneyde ext4 ayrıca genişletilir.</p>
+<h3>LVM anlık görüntüsü</h3>
+<button id="capture">Anlık görüntü al</button>
+<button id="write-block">Kaynak bloğa B yaz</button>
+<p id="snapshot-result" role="status"></p>
+</section>
+<section>
+<h2>Gerçek Linux laboratuvarı</h2>
+<p>Ubuntu sanal makinesinde proje klasöründen çalıştır. Terminal gerçek kapasiteyi ve dosya erişim sonucunu gösterir.</p>
+<pre><code>sudo bash lab/raid.sh 0
+sudo bash lab/raid.sh 1
+sudo bash lab/raid.sh 5
+sudo bash lab/raid.sh 10
+sudo bash lab/lvm.sh</code></pre>
+</section>
+<p class="note">Çevrimdışı yedek · Tarayıcıda yerel dosya</p>
+</main><script>
+"use strict";
+
+// Her satır bir şerit, her sütun bir disk. P eşlik bloğunu temsil eder.
+const levels = {
+  "0": {rows: [["A","B"],["C","D"],["E","F"]], text: "Şeritleme: Ardışık bloklar disklere sırayla dağıtılır."},
+  "1": {rows: [["A","A"],["B","B"],["C","C"]], text: "Aynalama: Her blok iki diskte de tutulur."},
+  "5": {rows: [["A","B","P1"],["C","P2","D"],["P3","E","F"]], text: "Dağıtılmış eşlik: XOR eşlik bloğu şeritler arasında disk değiştirir."},
+  "10": {rows: [["A","A","B","B"],["C","C","D","D"],["E","E","F","F"]], text: "Şeritler iki ayna çiftine dağılır. Her veri bloğu kendi ayna çiftinin iki diskinde tutulur."},
+};
+
+function raid(level, failed) {
+  const {rows, text} = levels[level];
+  const count = rows[0].length;
+  const usable = {"0": count, "1": 1, "5": count - 1, "10": count / 2}[level];
+  return {rows, text, count, capacity: usable * 128, accessible: !failed || String(level) !== "0"};
+}
+
+function snapshot(captured, changed) {
+  return {origin: changed ? "B" : "A", copy: captured ? "A" : null,
+    copiesBeforeWrite: captured && changed ? 1 : 0};
+}
+
+const sampleValues = {A: 5, B: 3, C: 9, D: 6, E: 12, F: 10};
+
+function recoverStripe(row, failedDisk) {
+  // Eğitim örneğindeki iki veri bloğundan eşlik baytını hesapla.
+  const parityIndex = row.findIndex(block => block.startsWith("P"));
+  const values = row.map(block => sampleValues[block]);
+  const parity = values.filter(value => value !== undefined)
+    .reduce((value, block) => value ^ block, 0);
+  if (failedDisk === parityIndex) return null;
+  const survivingData = values.find((value, i) => i !== failedDisk && i !== parityIndex);
+  return {block: row[failedDisk], parity, survivingData, recovered: parity ^ survivingData};
+}
+
+function lvm(expanded) {
+  const before = 64;
+  const current = before + (expanded ? 64 : 0);
+  return {before, current, free: 256 - current};
+}
+
+if (typeof module !== "undefined") module.exports = {raid, lvm, recoverStripe, snapshot};
+
+// Tarayıcıda yalnızca sayfanın durumu değişir.
+if (typeof document !== "undefined") {
+  const el = id => document.getElementById(id);
+  let level = "0";
+  let failed = false;
+  let rebuild = "";
+  let expanded = false;
+  let captured = false;
+  let changed = false;
+  function renderRaid() {
+    const model = raid(level, failed);
+    const recovery = failed && level === "5" ? recoverStripe(model.rows[0], 0) : null;
+    el("description").textContent = model.text;
+    el("capacity").textContent = `${model.count} × 128 MiB ham · ${model.capacity} MiB teorik kullanılabilir`;
+    el("disks").replaceChildren();
+    for (let i = 0; i < model.count; i++) {
+      const card = document.createElement("div");
+      const heading = document.createElement("strong");
+      const offline = failed && i === 0;
+      const state = offline ? (rebuild ? "Yeniden kuruluyor" : "Arızalı") : "Etkin";
+      heading.textContent = `Disk ${i + 1} · ${state}`;
+      card.append(heading);
+      model.rows.forEach((row, stripe) => {
+        const block = document.createElement("span");
+        block.className = offline ? "block offline" : row[i].startsWith("P") ? "block parity" : "block";
+        block.textContent = `Şerit ${stripe + 1} · ${offline ? "Erişilemiyor" : row[i]}`;
+        card.append(block);
+      });
+      el("disks").append(card);
+    }
+    el("fail").disabled = failed;
+    el("reset").disabled = !failed && rebuild !== "done";
+    el("rebuild").disabled = !failed || !model.accessible || Boolean(rebuild);
+    el("finish-rebuild").disabled = rebuild !== "active";
+    el("result").textContent = rebuild === "active" ? "Yedek üye ekleniyor. Kalan üyelerden yeni üyeye veri yazılıyor."
+      : rebuild === "done" ? "Simülasyonda yeniden kurma tamamlandı. Tüm üyeler etkin."
+      : !failed ? "Tüm üyeler etkin. Veri okunabilir."
+      : !model.accessible ? "Veri okunamaz. Şeritlerin bir bölümü kayıp."
+      : level === "1" ? "Veri okunabilir. Kopyası Disk 2’de."
+      : level === "10" ? "Veri okunabilir. Disk 1’in aynası Disk 2’de; ikinci ayna çifti etkin."
+      : `Veri okunabilir. Örnek şerit 1: ${recovery.block} = P1 XOR B = ${recovery.parity} XOR ${recovery.survivingData} = ${recovery.recovered}.`;
+  }
+  function renderLvm() {
+    const model = lvm(expanded);
+    el("vg").textContent = `256 MiB toplam · ${model.free} MiB boş`;
+    el("lv").textContent = `Başlangıç ${model.before} MiB → Şu an ${model.current} MiB`;
+    el("bar").value = model.current;
+    el("extend").disabled = expanded;
+    el("undo").disabled = !expanded && !captured && !changed;
+    const view = snapshot(captured, changed);
+    el("capture").disabled = captured || changed;
+    el("write-block").disabled = changed;
+    el("snapshot-result").textContent = `Kaynak blok: ${view.origin} · Snapshot: ${view.copy ?? "Yok"} · Yazma öncesi kopyalanan blok: ${view.copiesBeforeWrite}`;
+  }
+  const buttons = el("levels").querySelectorAll("button");
+  for (const button of buttons) {
+    button.onclick = () => {
+      level = button.dataset.level;
+      failed = false;
+      rebuild = "";
+      buttons.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+      renderRaid();
+    };
+  }
+  el("fail").onclick = () => { failed = true; rebuild = ""; renderRaid(); };
+  el("reset").onclick = () => { failed = false; rebuild = ""; renderRaid(); };
+  el("rebuild").onclick = () => { rebuild = "active"; renderRaid(); };
+  el("finish-rebuild").onclick = () => { failed = false; rebuild = "done"; renderRaid(); };
+  el("extend").onclick = () => { expanded = true; renderLvm(); };
+  el("undo").onclick = () => { expanded = false; captured = false; changed = false; renderLvm(); };
+  el("capture").onclick = () => { captured = true; renderLvm(); };
+  el("write-block").onclick = () => { changed = true; renderLvm(); };
+  renderRaid();
+  renderLvm();
+}
+
+</script>
+</body>
+</html>
+

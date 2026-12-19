@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAID ve LVM Laboratuvarı</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script defer src="{{ url_for('static', filename='lab.js') }}"></script>
+</head>
+<body><main>
+<header><h1>RAID ve LVM Laboratuvarı</h1>
+<p>Bloklar, arızalar ve kapasiteler görsel simülasyona aittir.</p></header>
+<section>
+<h2>RAID disk dizisi</h2>
+<div id="levels" role="group" aria-label="RAID seviyesi">
+<button data-level="0" aria-pressed="true">RAID 0</button>
+<button data-level="1" aria-pressed="false">RAID 1</button>
+<button data-level="5" aria-pressed="false">RAID 5</button>
+<button data-level="10" aria-pressed="false">RAID 10</button>
+</div>
+<p id="description"></p><p id="capacity"></p>
+<div id="disks" class="cards"></div>
+<p>Harf = veri bloğu · P = eşlik bloğu</p>
+<button id="fail">Disk 1 arızasını simüle et</button>
+<button id="reset">Arızayı sıfırla</button>
+<button id="rebuild">Yedek üye ekle</button>
+<button id="finish-rebuild">Yeniden kurmayı tamamla</button>
+<p id="result" role="status"></p>
+</section>
+<section>
+<h2>LVM kapasite havuzu</h2>
+<div class="cards">
+<div><strong>PV · Fiziksel birim</strong><p>Her biri 128 MiB olan iki fiziksel birim.</p></div>
+<div><strong>VG · Birim grubu</strong><p>PV’lerden oluşan alan havuzu.</p><p id="vg"></p></div>
+<div><strong>LV · Mantıksal birim</strong><p>VG’den ayrılan blok aygıtı.</p>
+<progress id="bar" value="64" max="256" aria-label="Ayrılan alan"></progress><p id="lv" role="status"></p></div>
+</div>
+<button id="extend">LV’yi 64 MiB genişlet</button>
+<button id="undo">LVM’yi sıfırla</button>
+<p class="note">Örnek hesap metadata alanını içermez. Gerçek deneyde ext4 ayrıca genişletilir.</p>
+<h3>LVM anlık görüntüsü</h3>
+<button id="capture">Anlık görüntü al</button>
+<button id="write-block">Kaynak bloğa B yaz</button>
+<p id="snapshot-result" role="status"></p>
+</section>
+<section>
+<h2>Gerçek Linux laboratuvarı</h2>
+<p>Ubuntu sanal makinesinde proje klasöründen çalıştır. Terminal gerçek kapasiteyi ve dosya erişim sonucunu gösterir.</p>
+<pre><code>sudo bash lab/raid.sh 0
+sudo bash lab/raid.sh 1
+sudo bash lab/raid.sh 5
+sudo bash lab/raid.sh 10
+sudo bash lab/lvm.sh</code></pre>
+</section>
+</main></body>
+</html>
+

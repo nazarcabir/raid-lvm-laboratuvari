@@ -1,0 +1,19 @@
+:root { font: 16px/1.55 system-ui,sans-serif; color: #172a39; background: #edf3f6; }
+* { box-sizing: border-box; }
+main { max-width: 940px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,p { margin: 0 0 .75rem; }
+section { background: white; border: 1px solid #c9d7df; border-radius: 12px; padding: 1.2rem; margin: 1rem 0; }
+button { font: inherit; padding: .45rem .7rem; margin: 0 .3rem .65rem 0; border: 1px solid #517385; border-radius: 6px; color: inherit; background: white; cursor: pointer; }
+button[aria-pressed=true], #fail:enabled, #extend:enabled { background: #14596a; color: white; }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible { outline: 3px solid #b96816; outline-offset: 2px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: .65rem; margin: .75rem 0; }
+.cards > div, pre { background: #eef4f8; padding: .8rem; border-radius: 7px; }
+.block { display: block; margin-top: .35rem; padding: .3rem .5rem; border-radius: 4px; background: #cde8f6; }
+.parity { background: #ffe2a4; }
+.offline { background: #f5d5d5; }
+#result { font-weight: 650; }
+.note { color: #425a6a; }
+progress { width: 100%; accent-color: #14596a; }
+pre { overflow: auto; margin-bottom: 0; }
+

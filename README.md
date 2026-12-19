@@ -1,0 +1,56 @@
+# RAID ve LVM Laboratuvarı
+
+İşletim Sistemleri dönem projesi. Windows’ta tarayıcıdan blok dağılımını ve arıza sonuçlarını incele. Ubuntu sanal makinesinde aynı kavramları disk imajları üzerinde uygula.
+
+## Hızlı başlangıç
+
+ZIP’i çıkarıp `BASLAT.bat` dosyasına çift tıkla. Arşiv Windows x64 ve Python 3.13 için çevrimdışı Flask paketlerini içerir. Başlatıcı çalışan Flask sayfasını açar veya sunucuyu başlatır. Flask kullanılamazsa `DEMO_YEDEK/SIMULASYON.html` dosyası Python ve internet gerektirmeden açılır.
+
+- [Projeyi öğren](PROJEYI_OGREN.md)
+- [Teslim kontrolü](TESLIM_KONTROL.md)
+- [Yedek demo ve doğrulama kaydı](DEMO_YEDEK/README.md)
+
+## Windows’ta web simülasyonu
+
+1. Python 3.10+ kur. Proje klasörünü PowerShell’de aç.
+2. Sanal ortamı oluştur ve bağımlılığı kur.
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+
+3. Sunucuyu başlat.
+
+   ```powershell
+   .\.venv\Scripts\python.exe app.py
+   ```
+
+4. Tarayıcıda http://127.0.0.1:5000 adresini aç. RAID seviyelerini ve arıza düğmesini dene. LVM bölümünde LV’yi genişlet. Sunucuyu kapatmak için PowerShell’de Ctrl+C kullan.
+5. İlk bağımlılık kurulumundan sonra sunucu ve arayüz çevrimdışı çalışır. İlk kurulum da çevrimdışı olacaksa [KURULUM.md](KURULUM.md) içindeki paket hazırlama adımlarını uygula.
+
+## Ubuntu’da gerçek deney
+
+1. [KURULUM.md](KURULUM.md) ile Ubuntu 24.04 VM’yi ve paketleri hazırla. Projeyi VM’nin kendi ev dizinine kopyala.
+2. Ubuntu terminalinde proje klasörünü aç ve betikleri sırayla çalıştır.
+
+   ```bash
+   sudo bash lab/raid.sh 0
+   sudo bash lab/raid.sh 1
+   sudo bash lab/raid.sh 5
+   sudo bash lab/lvm.sh
+   ```
+
+3. RAID için teorik ve ölçülen aygıt boyutunu, arıza sonrası erişim satırını ve RAID 1/5 için `mdadm --detail` çıktısını incele. LVM için `pvs`, `vgs`, `lvs` ve önce/sonra `df` değerlerini karşılaştır.
+4. Her betik sonunda geçici kaynakları temizler. Temizleme kesilirse betiğin yazdığı tam dizinle `sudo bash lab/cleanup.sh /var/tmp/depolab.XXXXXXXX` kullan. Örnekteki X’leri gerçek dizin adıyla değiştir.
+
+## Dosyalar ve test
+
+- Ubuntu Hyper-V konuğunda `sudo bash olc.sh` ile dört koşulu beşer kez ölç. Betik ham CSV ve terminal kayıtlarının yerini `EVIDENCE` satırında verir. [Ölçümü yeniden üretme](DENEYI_YENIDEN_URET.md)
+- [KURULUM.md](KURULUM.md) çevrimdışı hazırlık, Ubuntu kurulumu ve temizleme.
+- [PROJE_RAPORU.md](PROJE_RAPORU.md) mimari, hesaplar ve doğrulama durumu.
+- [SUNUM_METNI.md](SUNUM_METNI.md) 300 saniyelik prova kılavuzu.
+- [HOCA_SORULARI.md](HOCA_SORULARI.md) teknik sözlü sınav hazırlığı.
+
+Node.js varsa simülasyon modelini `node tests/model.test.js` ile kontrol et. Ubuntu’da sözdizimi kontrolü için `for f in lab/*.sh; do bash -n "$f" || break; done` çalıştır. Gerçek aygıt kontrolleri RAID ve LVM betiklerinin içinde yer alır.
+

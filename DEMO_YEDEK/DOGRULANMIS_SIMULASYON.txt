@@ -1,0 +1,9 @@
+Tarayıcıda gözlenen simülasyon sonuçları. Linux ölçümü içermez.
+Flask (yalnızca yerel HTTP) | RAID 0 | 256 MiB | Veri okunamaz. Şeritlerin bir bölümü kayıp. | Sıfırlama geçti.
+Flask (yalnızca yerel HTTP) | RAID 1 | 128 MiB | Veri okunabilir. Kopyası Disk 2’de. | Sıfırlama geçti.
+Flask (yalnızca yerel HTTP) | RAID 5 | 256 MiB | Veri okunabilir. Örnek şerit 1: A = P1 XOR B = 6 XOR 3 = 5. | Sıfırlama geçti.
+Flask (yalnızca yerel HTTP) | LVM | Başlangıç 64 MiB → Şu an 128 MiB | 256 MiB toplam · 128 MiB boş | Sıfırlama, 320/390/1050 px ve dış ağ isteği kontrolleri geçti.
+Yerel HTML (tarayıcı çevrimdışı) | RAID 0 | 256 MiB | Veri okunamaz. Şeritlerin bir bölümü kayıp. | Sıfırlama geçti.
+Yerel HTML (tarayıcı çevrimdışı) | RAID 1 | 128 MiB | Veri okunabilir. Kopyası Disk 2’de. | Sıfırlama geçti.
+Yerel HTML (tarayıcı çevrimdışı) | RAID 5 | 256 MiB | Veri okunabilir. Örnek şerit 1: A = P1 XOR B = 6 XOR 3 = 5. | Sıfırlama geçti.
+Yerel HTML (tarayıcı çevrimdışı) | LVM | Başlangıç 64 MiB → Şu an 128 MiB | 256 MiB toplam · 128 MiB boş | Sıfırlama, 320/390/1050 px ve dış ağ isteği kontrolleri geçti.

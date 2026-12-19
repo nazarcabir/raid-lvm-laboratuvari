@@ -1,0 +1,44 @@
+# Katalog 003 deney düzeni
+
+**RAID ve LVM Laboratuvarı** · Dosya Sistemi / Depolama · 3 yıldız · H12–H13
+
+## Disk kimlikleri ve yetki
+
+Hyper-V’de sistem diski SCSI 0, yuva 0’dadır. Dört ayrı laboratuvar VHDX’i SCSI 0, yuva 10–13’e bağlandı. Ubuntu’da `lsblk -b -o NAME,TYPE,SIZE,HCTL,MODEL,FSTYPE,MOUNTPOINT` çıktısında aşağıdaki dört kimlik doğrulandı. Sistem kökü 24 GiB disktedir.
+
+| VHDX | Ubuntu HCTL | Bayt | Deney dosya sistemi etiketi |
+|---|---|---:|---|
+| BMU1301-Lab-1 | 0:0:0:10 | 2214592512 | BMU003LAB1 |
+| BMU1301-Lab-2 | 0:0:0:11 | 2281701376 | BMU003LAB2 |
+| BMU1301-Lab-3 | 0:0:0:12 | 2348810240 | BMU003LAB3 |
+| BMU1301-Lab-4 | 0:0:0:13 | 2415919104 | BMU003LAB4 |
+
+Diskler ilk kurulum sonunda imzasızdı. Deney betiği Hyper-V’yi, konuk adını, kök diski, toplam disk sayısını, dört HCTL ve boyut çiftini, disk kullanımını ve imzalarını kontrol eder. `--initialize` yalnızca bu kontrollerden geçen boş laboratuvar disklerinde ext4 oluşturur. RAID ve LVM işlemleri, laboratuvar dosya sistemlerinde deney için oluşturulan loop imajları üzerinde yürür. RAID 10’da dört üye dört ayrı VHDX üzerinde, yeni yedek üyenin imajı çıkarılan üyenin VHDX’i üzerinde bulunur.
+
+Yetkili Ubuntu terminalinde ilk kurulum ve ölçüm:
+
+```bash
+sudo apt update
+sudo apt install fio mdadm lvm2 e2fsprogs util-linux python3
+sudo python3 lab/katalog.py --initialize
+```
+
+İzleyen denemelerde `--initialize` vermeden `sudo python3 lab/katalog.py` çalıştır. `EVIDENCE` dizininin tamamını yetkili hesapla kopyala. Katalog betiği önceki `olc.sh` serisinden ayrı çalışır. `sudo bash lab/raid.sh 10 --rebuild` komutu dört imajla RAID 10’un temel davranışını incelemek için kullanılabilir.
+
+## Ölçüm ve doğrulama
+
+fio işi her koşulda 128 MiB adres alanı, 128 KiB blok, `libaio`, doğrudan G/Ç, kuyruk derinliği 8, tek iş ve dört saniye kullanır. Koşullar beş kez yeni imajlarla yürür. Başlangıç kapasitesi ve `mdadm --detail` kaydedilir. RAID 1/5/10’da üye canlı arızalı işaretlenir, kaldırılır, bilinen veri ayrı bir ofsetten okunur ve yeni üye eklenir. RAID 0’ın eksik üyeyle başlatılamaması önceki gerçek kayıtta gösterilmiştir.
+
+Yeniden kurma hızı ölçüm pencerelerinde yalnızca ilgili md dizisinde sınırlandırılır. fio’nun öncesinde ve sonrasında `recover` doğrulanır ve `/proc/mdstat` ile ilerleme değerleri kaydedilir. Kurtarma pencereyi kapsamazsa seri hata verir. Sınır kaldırıldıktan sonra tam kurulum ve veri bütünlüğü yeniden doğrulanır.
+
+LVM karşılaştırmasında aynı origin LV üzerinde aynı yazma işi kullanılır. 128 MiB fio alanı ve küçük doğrulama bloğu 256 MiB snapshot COW ayrımına sığar. Baseline ve snapshot sırası dönüşümlüdür. Kaynağa yeni veri yazılıp snapshot’tan eski veri okunur ve COW doluluğu kontrol edilir.
+
+Tam seri elde edildiğinde `python tools/katalog-analizi.py <kanıt-dizini> <grafik-dizini>` çalıştır. Analiz fio JSON’dan MiB/s, IOPS ve ortalama gecikmeyi çıkarır. Örnek standart sapma ile yüzde değişimi hesaplar. Negatif aktarım hızı değişimi performans düşüşünü, pozitif gecikme değişimi gecikme artışını gösterir. Analiz grafikleri için Matplotlib gerekir.
+
+## Doğrulama durumu
+
+Dört sanal disk kimliği doğrulandı. VM’de `fio` kurulu değildi ve SSH hesabı yalnızca eski çalıştırıcı için sudo kullanabiliyor. Yeni katalog deneyleri ve ölçümleri bekliyor. Önceki 20 deney kaydı RAID 0/1/5 ve LVM genişletme sonuçlarını gösterir. Simülasyon değerleri fio sonucu olarak kullanılmaz.
+
+- [mdadm](https://manpages.ubuntu.com/manpages/noble/man8/mdadm.8.html)
+- [LVM snapshot](https://manpages.ubuntu.com/manpages/noble/man8/lvcreate.8.html)
+- [fio](https://fio.readthedocs.io/en/master/fio_doc.html)
