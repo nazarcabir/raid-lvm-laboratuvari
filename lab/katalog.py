@@ -236,7 +236,12 @@ def snapshot(roots, output, trial):
             raise RuntimeError("Snapshot COW usage invalid")
         record(trace, "lvs", *lvm, "-o", "lv_name,origin,lv_size,data_percent,lv_attr", vg)
         record(trace, "echo", "Origin B; snapshot A. Both blocks verified.")
-        run("lvremove", "-f", *lvm, copy)
+        record(trace, "lvconvert", *lvm, "--merge", copy)
+        volumes = run("lvs", *lvm, "--noheadings", "-o", "lv_name", vg).split()
+        if volumes != ["origin"]:
+            raise RuntimeError(f"Snapshot merge did not complete: {volumes}")
+        equals(read_marker(origin), a, "Snapshot merge did not restore origin data")
+        record(trace, "echo", "Snapshot merged; origin block A restored and verified.")
         if not trial % 2:
             fio(output / f"{tag}-base-write.json", origin, "write")
     record(trace, "echo", "Temporary VG and loop device removed")
