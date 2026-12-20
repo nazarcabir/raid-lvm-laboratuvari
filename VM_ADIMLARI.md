@@ -37,6 +37,7 @@ Kurulum ekranlarını [HYPERV_KURULUM.md](HYPERV_KURULUM.md) 2. bölümdeki gibi
 
 - Sunucu adı (server name): `depolab-ubuntu`. Deney betiği başka adda durur.
 - Kullanıcı adı: `depolab`. OpenSSH server kutusunu işaretle.
+- Kurucuda yalnızca bu VM için ayrılan sistem diskini seç. Betik doğrudan ext4 kök bölümü beklediğinden sistem diski için LVM seçeneğini kapat.
 
 Kurulum bitip VM yeniden açıldıktan sonra **VM’yi kapat** ve dört laboratuvar diskini ekle. Diskler kurulumdan sonra eklenir, böylece kurulum yanlış diski seçemez.
 
@@ -128,7 +129,7 @@ Her `[ HATA ]` satırının altında bir `Çözüm:` satırı vardır. Sık gör
 | `Çekirdek modülü yüklenemedi: raid10` | `sudo apt install -y linux-modules-extra-$(uname -r) && sudo reboot` |
 | `Disk kimliği doğrulanamadı: Expected the system disk and exactly four dedicated lab disks` | Disk sayısı 5 değil. Adım 1’deki tabloyu kontrol et, ISO’yu çıkar |
 | `Lab disk N identity mismatch` | Diskin boyutu veya konumu yanlış. `lsblk -b -o NAME,SIZE,HCTL,MODEL` çıktısı 0:0:0:10–13 ve tablodaki bayt değerlerini göstermeli |
-| `Lab disk N is already in use` / `Unexpected signature` | Disk bağlı veya başka bir şeyle biçimlenmiş. Diski Hyper-V’de silip aynı boyutla yeniden oluştur |
+| `Lab disk N is already in use` / `Unexpected signature` | Konukta bağlama noktalarını ve disk imzalarını, Windows’ta VHDX yolunu ve kimliğini doğrula. Mevcut imzaları incelemek için `sudo wipefs --no-act /dev/sdX` kullan. |
 | `Disklerin bir kısmı biçimli, bir kısmı boş` | Önceki deneme yarıda kalmış. `lsblk -f` çıktısını paylaş |
 
 ## Adım 5 · Deneyler (madde 3–8)
@@ -164,7 +165,7 @@ ARSIV=/home/depolab/depolab-kanit-AAAAAAAA-SSDDSS.tar.gz
 | `Snapshot merge did not complete` | Merge yarıda kaldı. `sudo lvs -a` çıktısını sakla, VM’yi yeniden başlatıp tekrar dene |
 | `Image still attached; retained for cleanup` | Temizlik tamamlanmadı. `sudo losetup -l` ve `cat /proc/mdstat` çıktısını sakla, VM’yi yeniden başlat |
 | `BlockingIOError` | Başka bir deney çalışıyor. Bitmesini bekle |
-| Yeniden başlattıktan sonra `No space left on device` | Yarıda kalan denemenin imajları lab diskinde kaldı. Dört disk için: `sudo mount /dev/sdX /mnt && sudo rm -rf /mnt/run-* && sudo umount /mnt` (`sdX`’i ön kontroldeki aygıt adıyla değiştir) |
+| Yeniden başlattıktan sonra `No space left on device` | Katalog diskinin kimliğini, bağlı loop aygıtlarını ve önceki çalıştırmanın kanıt dizinini incele. Önceki çalıştırmadan kalan imajları silmeden önce yedekle. |
 | `olc.sh` için `Temizleme eksik` | Satırdaki tam dizinle `sudo bash lab/cleanup.sh /var/tmp/depolab.XXXXXXXX` |
 
 Arşivi Windows’a al (PowerShell, proje klasöründe):

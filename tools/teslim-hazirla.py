@@ -2,7 +2,7 @@
 """VM kanıt arşivinden sonuçları üret ve nihai teslim ZIP'ini oluşturup doğrula.
 
 Kullanım:
-  python tools/teslim-hazirla.py depolab-kanit-AAAAAAAA-SSDDSS.tar.gz   # 9 + 12. maddeler
+  python tools/teslim-hazirla.py depolab-kanit-AAAAAAAA-SSDDSS.tar.gz   # 9. madde
   python tools/teslim-hazirla.py --sadece-zip                           # Word/PDF/PPT güncellendikten sonra
 """
 
