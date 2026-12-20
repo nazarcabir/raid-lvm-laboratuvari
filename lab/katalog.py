@@ -97,7 +97,7 @@ def record(path, *command):
 def fio(out, device, direction, recovery=None):
     command = ("fio", "--name=catalog003", f"--filename={device}", f"--rw={direction}",
                "--direct=1", "--ioengine=libaio", "--iodepth=8", "--numjobs=1", "--bs=128k",
-               "--size=128m", "--time_based=1", "--runtime=4", "--refill_buffers=1",
+               "--size=128m", "--time_based=1", "--runtime=8", "--refill_buffers=1",
                "--output-format=json", f"--output={out}")
     if recovery is None:
         run(*command)
@@ -108,11 +108,10 @@ def fio(out, device, direction, recovery=None):
         try:
             while job.poll() is None:
                 equals((state / "sync_action").read_text().strip(), "recover", "Recovery finished during fio")
-                value = (state / "sync_completed").read_text().strip()
-                counters = recovery_counters(value)
-                if not counters:
-                    raise RuntimeError(f"Unavailable active recovery progress: {value}")
-                progress.append(int(counters[1]))
+                sample = recovery_progress(state)
+                if sample is None:
+                    raise RuntimeError("Unavailable active recovery progress in /proc/mdstat")
+                progress.append(sample[0])
                 time.sleep(0.25)
             if job.returncode:
                 raise subprocess.CalledProcessError(job.returncode, command)
@@ -123,6 +122,7 @@ def fio(out, device, direction, recovery=None):
         raise RuntimeError("No advancing recovery observed during fio")
     with trace.open("a", encoding="utf-8") as stream:
         print(f"fio-recovery {direction} samples={len(progress)} first={progress[0]} last={progress[-1]}", file=stream)
+        print(f"fio-recovery {direction} mdstat-blocks={','.join(map(str, progress))}", file=stream)
 
 
 def wait_for(predicate, seconds=180):
@@ -133,13 +133,20 @@ def wait_for(predicate, seconds=180):
         time.sleep(0.1)
 
 
-def recovery_counters(value):
-    return re.fullmatch(r"(\d+)\s*/\s*(\d+)", value)
+def recovery_progress(state):
+    # sync_completed is a checkpoint counter. mdstat reports live completed I/O.
+    name = re.escape(state.parent.name)
+    status = Path("/proc/mdstat").read_text()
+    array = re.search(rf"^{name}\s*:[^\n]*\n((?:[ \t]+[^\n]*\n)*)", status, re.M)
+    if array:
+        progress = re.search(r"\brecovery\s*=.*?\((\d+)\s*/\s*(\d+)\)", array[1])
+        if progress:
+            return int(progress[1]), int(progress[2])
 
 
 def recovery_started(state):
-    counters = recovery_counters((state / "sync_completed").read_text().strip())
-    return counters is not None and 0 < int(counters[1]) < int(counters[2])
+    counters = recovery_progress(state)
+    return counters is not None and 0 < counters[0] < counters[1]
 
 
 def read_marker(device):

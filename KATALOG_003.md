@@ -27,9 +27,9 @@ sudo python3 lab/katalog.py --initialize
 
 ## Ölçüm ve doğrulama
 
-fio işi her koşulda 128 MiB adres alanı, 128 KiB blok, `libaio`, doğrudan G/Ç, kuyruk derinliği 8, tek iş ve dört saniye kullanır. Koşullar beş kez yeni imajlarla yürür. Başlangıç kapasitesi ve `mdadm --detail` kaydedilir. RAID 1/5/10’da üye canlı arızalı işaretlenir, kaldırılır, bilinen veri ayrı bir ofsetten okunur ve yeni üye eklenir. RAID 0’ın eksik üyeyle başlatılamaması önceki gerçek kayıtta gösterilmiştir.
+fio işi her koşulda 128 MiB adres alanı, 128 KiB blok, `libaio`, doğrudan G/Ç, kuyruk derinliği 8, tek iş ve sekiz saniye kullanır. Koşullar beş kez yeni imajlarla yürür. Başlangıç kapasitesi ve `mdadm --detail` kaydedilir. RAID 1/5/10’da üye canlı arızalı işaretlenir, kaldırılır, bilinen veri ayrı bir ofsetten okunur ve yeni üye eklenir. RAID 0’ın eksik üyeyle başlatılamaması önceki gerçek kayıtta gösterilmiştir.
 
-Yeniden kurma hızı ölçüm pencerelerinde yalnızca ilgili md dizisinde sınırlandırılır. fio’nun öncesinde ve sonrasında `recover` doğrulanır ve `/proc/mdstat` ile ilerleme değerleri kaydedilir. Kurtarma pencereyi kapsamazsa seri hata verir. Sınır kaldırıldıktan sonra tam kurulum ve veri bütünlüğü yeniden doğrulanır.
+Yeniden kurma hızı ölçüm pencerelerinde yalnızca ilgili md dizisinde 8192 KiB/s ile sınırlandırılır. fio öncesinde, sırasında ve sonrasında `recover` durumu doğrulanır. Test çalışan dizinin canlı ilerlemesini `/proc/mdstat` üzerinden 250 ms aralıklarla örnekler. Kurtarma ölçüm penceresini kapsamazsa veya örnekler ilerleme göstermezse seri hata verir. Sınır kaldırıldıktan sonra tam kurulum ve veri bütünlüğü yeniden doğrulanır.
 
 LVM karşılaştırmasında aynı origin LV üzerinde aynı yazma işi kullanılır. 128 MiB fio alanı ve küçük doğrulama bloğu 256 MiB snapshot COW ayrımına sığar. Baseline ve snapshot sırası dönüşümlüdür. Kaynağa yeni veri yazılıp snapshot’tan eski veri okunur ve COW doluluğu kontrol edilir. Betik `lvconvert --merge` ile snapshot’ı birleştirir, birleşmenin tamamlandığını ve origin üzerinde eski bloğun geri geldiğini doğrular. Bu adımın Ubuntu konuğunda çalıştırılması bekliyor.
 

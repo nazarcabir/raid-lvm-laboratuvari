@@ -24,13 +24,19 @@ def load_one(folder, group, condition, direction, trial):
         marker = re.search(rf"^fio-recovery {direction} samples=(\d+) first=(\d+) last=(\d+)$", trace, re.M)
         if not marker or int(marker[1]) < 2 or int(marker[2]) >= int(marker[3]) or trace.count("recovery =") < 4:
             raise ValueError(f"Missing rebuild overlap evidence in {tag} ({direction})")
+        observed = re.search(rf"^fio-recovery {direction} mdstat-blocks=(\d+(?:,\d+)+)$", trace, re.M)
+        if not observed:
+            raise ValueError(f"Missing kernel progress samples in {tag} ({direction})")
+        blocks = [int(value) for value in observed[1].split(",")]
+        if (len(blocks), blocks[0], blocks[-1]) != tuple(map(int, marker.groups())) or blocks != sorted(blocks):
+            raise ValueError(f"Inconsistent kernel progress samples in {tag} ({direction})")
     raw = json.loads((folder / f"{tag}-{condition}-{direction}.json").read_text(encoding="utf-8"))
     job, = raw["jobs"]
     if job["error"] or job["jobname"] != "catalog003":
         raise ValueError(f"Unexpected fio job in {tag}")
     io = job[direction]
     values = (io["bw_bytes"] / 1048576, io["iops"], io["lat_ns"]["mean"] / 1000)
-    if any(value <= 0 for value in values) or io["runtime"] < 3500:
+    if any(value <= 0 for value in values) or io["runtime"] < 7500:
         raise ValueError(f"Incomplete observation in {tag}")
     return {"group": group, "condition": condition, "direction": direction, "trial": trial,
             **dict(zip(METRICS, values))}
