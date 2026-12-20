@@ -2,7 +2,7 @@
 
 BMU1301 İşletim Sistemleri dönem projesi. Katalog 003, Dosya Sistemi / Depolama, 3 yıldız, H12–H13. Windows’ta tarayıcıdan blok dağılımını ve arıza sonuçlarını incele. Ubuntu sanal makinesinde aynı kavramları disk imajları üzerinde uygula.
 
-Ubuntu’da RAID 0, RAID 1, RAID 5 ve LVM genişletme için beşer tekrar tamamlandı. [Ölçüm özeti](sonuclar/olcum-ozeti.csv) ve [grafikler](sonuclar/olcumler.png) bu 20 deneye dayanır. RAID 10, canlı yeniden kurma, fio ve snapshot geri yükleme için ayrıcalıklı konuk doğrulaması bekliyor. Deney düzeni ve güvenlik kontrolleri [KATALOG_003.md](KATALOG_003.md) dosyasında.
+Ubuntu’da RAID 0, RAID 1, RAID 5 ve LVM genişletme için beşer tekrar tamamlandı. [Özgün ölçüm özeti](sonuclar/olcum-ozeti.csv) ve [grafikler](sonuclar/olcumler.png) bu 20 deneye dayanır. Katalog 003 serisinde RAID 10, RAID 1/5/10 yeniden kurma ve LVM snapshot geri yükleme doğrulandı. [fio özeti](sonuclar/fio-ozet.md), [grafikler](sonuclar/fio-mib_s.png) ve [ham kanıtlar](kanit/depolab-kanit-20261220-090037) ayrı katalog serisine aittir.
 
 ## Hızlı başlangıç
 
@@ -49,7 +49,7 @@ Windows x64 teslim paketinde `BASLAT.bat`, Python 3.13 ve paketle gelen çevrimd
 ## Dosyalar ve test
 
 - Ubuntu Hyper-V konuğunda `sudo bash olc.sh` ile dört koşulu beşer kez ölç. Betik ham CSV ve terminal kayıtlarının yerini `EVIDENCE` satırında verir. [Ölçümü yeniden üretme](DENEYI_YENIDEN_URET.md)
-- Kalan katalog deneyleri (fio, RAID 10, rebuild, snapshot) ve teslim ZIP’i için tek akış: [VM_ADIMLARI.md](VM_ADIMLARI.md). VM’de `sudo bash katalog-calistir.sh`, Windows’ta `python tools/teslim-hazirla.py <arşiv>`.
+- Katalog deneyleri (fio, RAID 10, rebuild, snapshot) ve teslim ZIP’i için tek akış: [VM_ADIMLARI.md](VM_ADIMLARI.md). VM’de `sudo bash katalog-calistir.sh`, Windows’ta `python tools/teslim-hazirla.py <arşiv>`.
 - [KURULUM.md](KURULUM.md) çevrimdışı hazırlık, Ubuntu kurulumu ve temizleme.
 - [PROJE_RAPORU.md](PROJE_RAPORU.md) mimari, hesaplar ve doğrulama durumu.
 - [SUNUM_METNI.md](SUNUM_METNI.md) 300 saniyelik prova kılavuzu.

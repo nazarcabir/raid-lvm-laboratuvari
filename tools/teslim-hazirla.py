@@ -132,10 +132,14 @@ def dosya_listesi():
         izli = [str(p.relative_to(KOK)).replace("\\", "/") for p in KOK.rglob("*")
                 if p.is_file() and not {".git", ".venv", "__pycache__"} & set(p.parts)]
     yollar = {y for y in izli if y and (KOK / y).is_file()}
-    # The archived 1-Kod tree contains an older copy of the source.
-    for klasor in (SONUC, KANIT, TESLIM / "2-Rapor", TESLIM / "3-Sunum"):
+    # Use the current root source and reports, with both generations of terminal evidence.
+    rapor = TESLIM / "2-Rapor"
+    for klasor in (SONUC, KANIT, rapor / "Deney-Kanitlari", rapor / "olc-uc-tan-uca"):
         if klasor.is_dir():
             yollar |= {str(p.relative_to(KOK)).replace("\\", "/") for p in klasor.rglob("*") if p.is_file()}
+    for klasor, uzantilar in ((rapor, {".docx", ".pdf"}), (TESLIM / "3-Sunum", {".pptx"})):
+        yollar |= {p.relative_to(KOK).as_posix() for p in klasor.glob("*")
+                   if p.is_file() and p.suffix.lower() in uzantilar}
     yollar |= {f"wheels/{path.name}" for path in (KOK / "wheels").glob("*.whl") if path.is_file()}
     return sorted(y for y in yollar if not YASAK.search(y))
 

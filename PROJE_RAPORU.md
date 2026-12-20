@@ -24,7 +24,7 @@ Linux deneyinde her çalıştırma yeni imajlar açar, md aygıtını ölçer ve
 
 Ubuntu Server 24.04.5 LTS, Hyper-V üzerinde autoinstall ile kuruldu. Yirmi oturumun tamamı beklenen sonuç, çıkış kodu 0 ve temizleme doğrulamasıyla tamamlandı.
 
-Bu 20 oturum VM’ye önceden kurulan ayrıcalıklı çalıştırıcıyla yürütüldü. Güncel `olc.sh` Ubuntu’da sözdizimi kontrolünden geçti ve düzeltilen ayrıştırıcı 20 özgün kayıtla sınandı. SSH hesabının sudo yetkisi eski çalıştırıcıyla sınırlı olduğundan güncel `olc.sh` ile ayrıcalıklı uçtan uca doğrulama bekliyor.
+Özgün 20 oturumu eski VM’de kurulu ayrıcalıklı çalıştırıcı yürüttü. Güncel olc.sh betiği yeni VM’de ayrıca uçtan uca doğrulandı. İki serinin ham kayıtları korunuyor ve bu tablonun dayanağı özgün seridir.
 
 | Koşul | n | Kapasite ort. ± SS (bayt) | Süre ort. ± SS (s) |
 |---|---:|---:|---:|
@@ -35,6 +35,24 @@ Bu 20 oturum VM’ye önceden kurulan ayrıcalıklı çalıştırıcıyla yürü
 
 Katalog 003, Dosya Sistemi / Depolama, 3 yıldız, H12–H13. Grup ve kesin teslim/sunum tarihleri teyit bekliyor. [Katalog deney planı](KATALOG_003.md)
 
-Tablodaki süreler deneyin duvar saati süreleridir. fio sıralı okuma ve yazma hızı, IOPS ve gecikme ölçümleri için ayrı sonuçlar gerekir. RAID 10, etkin yeniden kurma ve LVM snapshot geri yükleme de Ubuntu yönetici erişiminden sonra doğrulanacaktır. Özgün sonuçlar [ham CSV](sonuclar/ham-olcumler.csv) ve [ölçüm grafiğinde](sonuclar/olcumler.png) bulunur.
+Tablodaki süreler özgün deneylerin duvar saati ölçümleridir. [Özgün ham CSV](sonuclar/ham-olcumler.csv) ve [ölçüm grafiği](sonuclar/olcumler.png) ayrı fio serisinden önce elde edildi.
 
 Bu oturumda Node.js model testi, Flask sayfa ve statik dosya istekleri, Bash ve Python sözdizimi kontrolleri geçti.
+
+## Katalog 003 sonuçları
+
+Yeni Ubuntu 24.04.5 Hyper-V konuğunda koşul başına beş tekrar ile 80 fio ölçümü tamamlandı. Her iş 128 KiB blok, kuyruk derinliği 8, doğrudan G/Ç ve sekiz saniye kullandı. Canlı yeniden kurma sırasında çekirdek ilerleme sayaçları kaydedildi. RAID 1, 5 ve 10’da ölçüm boyunca ilerleme, yeniden kurma sonrasında ise veri bütünlüğü doğrulandı. Beş snapshot birleştirmesinde eski blok kaynağa döndü.
+
+| Koşul | Yön | Referans (MiB/s) | Etkin koşul (MiB/s) | Değişim |
+|---|---|---:|---:|---:|
+| RAID 1 | Okuma | 3086,5 | 3330,1 | +7,9% |
+| RAID 1 | Yazma | 262,9 | 266,4 | +1,3% |
+| RAID 5 | Okuma | 4353,8 | 1093,2 | -74,9% |
+| RAID 5 | Yazma | 272,4 | 308,9 | +13,4% |
+| RAID 10 | Okuma | 4887,9 | 4599,3 | -5,9% |
+| RAID 10 | Yazma | 224,9 | 312,0 | +38,7% |
+| LVM snapshot | Yazma | 505,9 | 278,3 | -45,0% |
+
+RAID satırlarında sağlıklı dizi ile etkin yeniden kurma, LVM satırında snapshot kapalı ve açık yazma karşılaştırılır. Sonuçlar bu sanal makine, VHDX ve kısa sıralı iş yükü için geçerlidir.
+
+[Ham fio CSV](sonuclar/fio-ham.csv), [özet tablo](sonuclar/fio-ozet.md), [MiB/s](sonuclar/fio-mib_s.png), [IOPS](sonuclar/fio-iops.png) ve [gecikme](sonuclar/fio-mean_latency_us.png). [SHA-256 ve kaynak kanıtı](kanit/depolab-kanit-20261220-090037/ARSIV.sha256).

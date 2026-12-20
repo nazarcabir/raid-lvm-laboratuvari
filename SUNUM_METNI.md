@@ -1,6 +1,6 @@
 # Beş Dakikalık Canlı Demo
 
-Flask’ı `1-Kod/BASLAT.bat` ile aç. Yanında çevrimdışı HTML ve PDF raporunu hazır tut.
+Flask’ı `BASLAT.bat` ile aç. Yanında çevrimdışı HTML ve PDF raporunu hazır tut.
 
 | Süre | Ekran | Konuşma |
 |---|---|---|
@@ -12,4 +12,6 @@ Flask’ı `1-Kod/BASLAT.bat` ile aç. Yanında çevrimdışı HTML ve PDF rapor
 | 03:05–04:20 | Tablo 1 ve gerçek terminal kayıtları | RAID 0’ın eksik üyeyle başlatma denemesini, RAID 1/5’te dosya karşılaştırmasını ve LVM’nin önce/sonra değerlerini göster. |
 | 04:20–05:00 | Ölçüm grafiği ve kapanış | Geçen süre ve konuğun etkin CPU süresi için beş tekrarı, ortalamayı ve örnek standart sapmayı açıkla. Sanal ortam ve küçük imajlar sürenin yorumunu sınırlar. |
 
-Canlı deney uzarsa `2-Rapor/Deney-Kanitlari` klasöründe `RAID0_1.txt`, `RAID5_1.txt`, `LVM_1.txt` ve `olcumler.png` dosyalarını aç. Bunların önceden kaydedilmiş gerçek Ubuntu çıktıları olduğunu belirt.
+Canlı deney uzarsa `TESLIM/2-Rapor/Deney-Kanitlari` klasöründe `RAID0_1.txt`, `RAID5_1.txt`, `LVM_1.txt` ve `olcumler.png` dosyalarını aç. Bunların önceden kaydedilmiş gerçek Ubuntu çıktıları olduğunu belirt.
+
+Katalog sorularında [fio grafiğini](sonuclar/fio-mib_s.png) aç. RAID 10’da bir üyenin çıkarıldığını, fio sırasında yeni üyenin yeniden kurulduğunu ve deneme sonunda verinin okunduğunu göster. LVM snapshot birleştirmesinde eski bloğun kaynağa döndüğü kaydı aç. [Katalog kanıtları](kanit/depolab-kanit-20261220-090037).

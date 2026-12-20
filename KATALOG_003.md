@@ -4,7 +4,7 @@
 
 ## Disk kimlikleri ve yetki
 
-Bu disk düzeni önceki `DepoLab-Ubuntu` konuğunda doğrulandı. `DepoLab-Ubuntu-Yeni` için kurulum, yönetici erişimi ve dört bağımsız deney diskinin kimliği ayrıca doğrulanmalıdır. Deney betiği SCSI 0 yuva 0’daki 24 GiB sistem diski ve yuva 10–13’teki aşağıdaki laboratuvar disklerini bekler.
+Disk düzeni önceki DepoLab-Ubuntu konuğunda ve yeni DepoLab-Ubuntu-Yeni konuğunda doğrulandı. Yeni konuk dört bağımsız Submission-Lab VHDX aygıtıyla çalıştı. Betik 24 GiB sistem diskini ve SCSI 10–13 yuvalarındaki aşağıdaki laboratuvar disklerini doğrular.
 
 | VHDX | Ubuntu HCTL | Bayt | Deney dosya sistemi etiketi |
 |---|---|---:|---|
@@ -31,13 +31,13 @@ fio işi her koşulda 128 MiB adres alanı, 128 KiB blok, `libaio`, doğrudan G/
 
 Yeniden kurma hızı ölçüm pencerelerinde yalnızca ilgili md dizisinde 8192 KiB/s ile sınırlandırılır. fio öncesinde, sırasında ve sonrasında `recover` durumu doğrulanır. Test çalışan dizinin canlı ilerlemesini `/proc/mdstat` üzerinden 250 ms aralıklarla örnekler. Kurtarma ölçüm penceresini kapsamazsa veya örnekler ilerleme göstermezse seri hata verir. Sınır kaldırıldıktan sonra tam kurulum ve veri bütünlüğü yeniden doğrulanır.
 
-LVM karşılaştırmasında aynı origin LV üzerinde aynı yazma işi kullanılır. 128 MiB fio alanı ve küçük doğrulama bloğu 256 MiB snapshot COW ayrımına sığar. Baseline ve snapshot sırası dönüşümlüdür. Kaynağa yeni veri yazılıp snapshot’tan eski veri okunur ve COW doluluğu kontrol edilir. Betik `lvconvert --merge` ile snapshot’ı birleştirir, birleşmenin tamamlandığını ve origin üzerinde eski bloğun geri geldiğini doğrular. Bu adımın Ubuntu konuğunda çalıştırılması bekliyor.
+LVM karşılaştırmasında aynı origin LV üzerinde aynı yazma işi kullanılır. 128 MiB fio alanı ve küçük doğrulama bloğu 256 MiB snapshot COW ayrımına sığar. Baseline ve snapshot sırası dönüşümlüdür. Kaynağa yeni veri yazılıp snapshot’tan eski veri okunur ve COW doluluğu kontrol edilir. Betik `lvconvert --merge` ile snapshot’ı birleştirir, birleşmenin tamamlandığını ve origin üzerinde eski bloğun geri geldiğini doğrular. Beş Ubuntu tekrarında eski blok doğrulandı.
 
 Tam seri elde edildiğinde `python tools/katalog-analizi.py <kanıt-dizini> <grafik-dizini>` çalıştır. Analiz fio JSON’dan MiB/s, IOPS ve ortalama gecikmeyi çıkarır. Örnek standart sapma ile yüzde değişimi hesaplar. Negatif aktarım hızı değişimi performans düşüşünü, pozitif gecikme değişimi gecikme artışını gösterir. Analiz grafikleri için Matplotlib gerekir.
 
 ## Doğrulama durumu
 
-Dört sanal disk kimliği doğrulandı. VM’de `fio` kurulu değildi ve SSH hesabı yalnızca eski çalıştırıcı için sudo kullanabiliyor. Yeni katalog deneyleri ve ölçümleri bekliyor. Önceki 20 deney kaydı RAID 0/1/5 ve LVM genişletme sonuçlarını gösterir. Simülasyon değerleri fio sonucu olarak kullanılmaz.
+Dört disk ve sudo yetkisi ön kontrolden geçti. Katalog serisi beş turda tamamlandı. RAID 1/5/10 için etkin yeniden kurma sırasında okuma ve yazma örnekleri, LVM için snapshot birleştirme kanıtı kaydedildi. [fio özeti](sonuclar/fio-ozet.md) ve [kanıt arşivi özeti](kanit/depolab-kanit-20261220-090037/ARSIV.sha256).
 
 - [mdadm](https://manpages.ubuntu.com/manpages/noble/man8/mdadm.8.html)
 - [LVM snapshot](https://manpages.ubuntu.com/manpages/noble/man8/lvcreate.8.html)
