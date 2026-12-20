@@ -15,7 +15,8 @@ METRICS = ("mib_s", "iops", "mean_latency_us")
 def load_one(folder, group, condition, direction, trial):
     tag = f"{group}-{trial}"
     trace = (folder / f"{tag}.txt").read_text(encoding="utf-8")
-    required = ("Origin B; snapshot A. Both blocks verified.", "Temporary VG and loop device removed") if group == "snap" else (
+    required = ("Origin B; snapshot A. Both blocks verified.", "Snapshot merged; origin block A restored and verified.",
+                "Temporary VG and loop device removed") if group == "snap" else (
         "Data integrity verified", "Temporary array and loop devices removed")
     if any(marker not in trace for marker in required):
         raise ValueError(f"Missing verification in {tag}")

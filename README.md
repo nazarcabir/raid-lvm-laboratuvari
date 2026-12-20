@@ -49,6 +49,7 @@ Windows x64 teslim paketinde `BASLAT.bat`, Python 3.13 ve paketle gelen çevrimd
 ## Dosyalar ve test
 
 - Ubuntu Hyper-V konuğunda `sudo bash olc.sh` ile dört koşulu beşer kez ölç. Betik ham CSV ve terminal kayıtlarının yerini `EVIDENCE` satırında verir. [Ölçümü yeniden üretme](DENEYI_YENIDEN_URET.md)
+- Kalan katalog deneyleri (fio, RAID 10, rebuild, snapshot) ve teslim ZIP’i için tek akış: [VM_ADIMLARI.md](VM_ADIMLARI.md). VM’de `sudo bash katalog-calistir.sh`, Windows’ta `python tools/teslim-hazirla.py <arşiv>`.
 - [KURULUM.md](KURULUM.md) çevrimdışı hazırlık, Ubuntu kurulumu ve temizleme.
 - [PROJE_RAPORU.md](PROJE_RAPORU.md) mimari, hesaplar ve doğrulama durumu.
 - [SUNUM_METNI.md](SUNUM_METNI.md) 300 saniyelik prova kılavuzu.
