@@ -72,9 +72,8 @@ fi
 printf '%s\n' "$disk_durumu" | sed 's/^/          /'
 ilk=()
 if grep -q ' bos$' <<<"$disk_durumu"; then
-    grep -q ' hazir$' <<<"$disk_durumu" && fail "Disklerin bir kısmı biçimli, bir kısmı boş." "Karışık durumda betik durur; lsblk -f çıktısını paylaş."
     ilk=(--initialize)
-    ok "Dört lab diski doğru ve boş; ilk çalıştırmada yalnızca bunlara ext4 kurulacak."
+    ok "Dört lab diski doğrulandı. Yalnızca imzasız laboratuvar disklerine ext4 kurulacak."
 else
     ok "Dört lab diski doğru ve daha önce hazırlanmış."
 fi

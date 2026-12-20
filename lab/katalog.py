@@ -22,7 +22,7 @@ def run(*command):
 
 
 def inventory():
-    data = json.loads(run("lsblk", "-bJpo", "NAME,TYPE,SIZE,HCTL,MODEL,LABEL,MOUNTPOINTS"))
+    data = json.loads(run("lsblk", "-bJpo", "NAME,TYPE,SIZE,HCTL,MODEL,MOUNTPOINTS"))
     disks = [d for d in data["blockdevices"] if d["type"] == "disk"]
     system = [d for d in disks if d["size"] == 24 * 1024 ** 3 and d["hctl"] == "0:0:0:0"]
     if len(disks) != 5 or len(system) != 1:
@@ -39,9 +39,9 @@ def inventory():
         holders = Path("/sys/class/block", Path(disk["name"]).name, "holders")
         if disk.get("children") or any(disk.get("mountpoints") or []) or any(holders.iterdir()):
             raise RuntimeError(f"Lab disk {index} is already in use")
-        signatures = json.loads(run("wipefs", "--json", disk["name"]))["signatures"]
+        signatures = json.loads(run("wipefs", "--json", "--output", "TYPE,LABEL", disk["name"]))["signatures"]
         label = f"BMU003LAB{index}"
-        if signatures and (disk["label"] != label or [s["type"] for s in signatures] != ["ext4"]):
+        if signatures and signatures != [{"type": "ext4", "label": label}]:
             raise RuntimeError(f"Unexpected signature on lab disk {index}")
         selected.append((disk["name"], label, bool(signatures)))
     return selected
@@ -109,9 +109,10 @@ def fio(out, device, direction, recovery=None):
             while job.poll() is None:
                 equals((state / "sync_action").read_text().strip(), "recover", "Recovery finished during fio")
                 value = (state / "sync_completed").read_text().strip()
-                if not re.fullmatch(r"\d+\s*/\s*\d+", value):
+                counters = recovery_counters(value)
+                if not counters:
                     raise RuntimeError(f"Unavailable active recovery progress: {value}")
-                progress.append(int(value.split("/", 1)[0]))
+                progress.append(int(counters[1]))
                 time.sleep(0.25)
             if job.returncode:
                 raise subprocess.CalledProcessError(job.returncode, command)
@@ -130,6 +131,15 @@ def wait_for(predicate, seconds=180):
         if time.monotonic() >= deadline:
             raise RuntimeError("Timed out waiting for expected RAID state")
         time.sleep(0.1)
+
+
+def recovery_counters(value):
+    return re.fullmatch(r"(\d+)\s*/\s*(\d+)", value)
+
+
+def recovery_started(state):
+    counters = recovery_counters((state / "sync_completed").read_text().strip())
+    return counters is not None and 0 < int(counters[1]) < int(counters[2])
 
 
 def read_marker(device):
@@ -203,7 +213,8 @@ def raid(roots, output, level, trial):
             for option in ("sync_speed_min", "sync_speed_max"):
                 (state / option).write_text("8192\n")
             record(trace, "mdadm", "--manage", name, "--add", spare)
-            wait_for(lambda: action() == "recover", 12)
+            # md can advertise "recover" before the recovery thread publishes sector counters.
+            wait_for(lambda: action() == "recover" and recovery_started(state), 12)
             for direction in ("write", "read"):
                 equals(action(), "recover", "Recovery did not overlap fio start")
                 record(trace, "cat", str(state / "sync_completed"), "/proc/mdstat")

@@ -130,7 +130,7 @@ Her `[ HATA ]` satırının altında bir `Çözüm:` satırı vardır. Sık gör
 | `Disk kimliği doğrulanamadı: Expected the system disk and exactly four dedicated lab disks` | Disk sayısı 5 değil. Adım 1’deki tabloyu kontrol et, ISO’yu çıkar |
 | `Lab disk N identity mismatch` | Diskin boyutu veya konumu yanlış. `lsblk -b -o NAME,SIZE,HCTL,MODEL` çıktısı 0:0:0:10–13 ve tablodaki bayt değerlerini göstermeli |
 | `Lab disk N is already in use` / `Unexpected signature` | Konukta bağlama noktalarını ve disk imzalarını, Windows’ta VHDX yolunu ve kimliğini doğrula. Mevcut imzaları incelemek için `sudo wipefs --no-act /dev/sdX` kullan. |
-| `Disklerin bir kısmı biçimli, bir kısmı boş` | Önceki deneme yarıda kalmış. `lsblk -f` çıktısını paylaş |
+| Disklerin bir kısmı hazır, bir kısmı boş | Katalog betiği beklenen ext4 imzasına ve etikete sahip diskleri korur. Tekrar çalıştırıldığında yalnızca imzasız diskleri hazırlar. |
 
 ## Adım 5 · Deneyler (madde 3–8)
 
