@@ -1,0 +1,14 @@
+2026-12-20T09:03:53.605952+00:00 lvs --devices /dev/loop0 --config backup { backup=0 archive=0 } -o lv_name,origin,lv_size,data_percent,lv_attr b3cm_rks1
+LV     Origin LSize   Data%  Attr      
+  old    origin 256.00m 50.20  swi-a-s---
+  origin        384.00m        owi-a-s---
+2026-12-20T09:03:53.636887+00:00 echo Origin B; snapshot A. Both blocks verified.
+Origin B; snapshot A. Both blocks verified.
+2026-12-20T09:03:53.650890+00:00 lvconvert --devices /dev/loop0 --config backup { backup=0 archive=0 } --merge /dev/b3cm_rks1/old
+Merging of volume b3cm_rks1/old started.
+  b3cm_rks1/origin: Merged: 53.72%
+  b3cm_rks1/origin: Merged: 100.00%
+2026-12-20T09:04:24.081569+00:00 echo Snapshot merged; origin block A restored and verified.
+Snapshot merged; origin block A restored and verified.
+2026-12-20T09:04:24.181761+00:00 echo Temporary VG and loop device removed
+Temporary VG and loop device removed

@@ -1,0 +1,131 @@
+2026-12-20T09:08:36.979641+00:00 mdadm --create /dev/md/b3cm_rk1t3 --metadata=1.2 --homehost=any --level=1 --raid-devices=2 --run /dev/loop0 /dev/loop1
+mdadm: array /dev/md/b3cm_rk1t3 started.
+2026-12-20T09:08:39.514241+00:00 blockdev --getsize64 /dev/md/b3cm_rk1t3
+535822336
+2026-12-20T09:08:39.516284+00:00 mdadm --detail /dev/md/b3cm_rk1t3
+/dev/md/b3cm_rk1t3:
+           Version : 1.2
+     Creation Time : Sun Dec 20 09:08:36 2026
+        Raid Level : raid1
+        Array Size : 523264 (511.00 MiB 535.82 MB)
+     Used Dev Size : 523264 (511.00 MiB 535.82 MB)
+      Raid Devices : 2
+     Total Devices : 2
+       Persistence : Superblock is persistent
+
+       Update Time : Sun Dec 20 09:08:39 2026
+             State : active 
+    Active Devices : 2
+   Working Devices : 2
+    Failed Devices : 0
+     Spare Devices : 0
+
+Consistency Policy : resync
+
+              Name : any:b3cm_rk1t3
+              UUID : 6d1f69c6:44505445:836c99c7:0e967ec6
+            Events : 18
+
+    Number   Major   Minor   RaidDevice State
+       0       7        0        0      active sync   /dev/loop0
+       1       7        1        1      active sync   /dev/loop1
+2026-12-20T09:09:04.464095+00:00 mdadm --manage /dev/md/b3cm_rk1t3 --fail /dev/loop0
+
+2026-12-20T09:09:04.478269+00:00 mdadm --manage /dev/md/b3cm_rk1t3 --remove /dev/loop0
+
+2026-12-20T09:09:04.497512+00:00 mdadm --detail /dev/md/b3cm_rk1t3
+/dev/md/b3cm_rk1t3:
+           Version : 1.2
+     Creation Time : Sun Dec 20 09:08:36 2026
+        Raid Level : raid1
+        Array Size : 523264 (511.00 MiB 535.82 MB)
+     Used Dev Size : 523264 (511.00 MiB 535.82 MB)
+      Raid Devices : 2
+     Total Devices : 1
+       Persistence : Superblock is persistent
+
+       Update Time : Sun Dec 20 09:09:04 2026
+             State : clean, degraded 
+    Active Devices : 1
+   Working Devices : 1
+    Failed Devices : 0
+     Spare Devices : 0
+
+Consistency Policy : resync
+
+              Name : any:b3cm_rk1t3
+              UUID : 6d1f69c6:44505445:836c99c7:0e967ec6
+            Events : 19
+
+    Number   Major   Minor   RaidDevice State
+       -       0        0        0      removed
+       1       7        1        1      active sync   /dev/loop1
+2026-12-20T09:09:04.504211+00:00 mdadm --manage /dev/md/b3cm_rk1t3 --add /dev/loop2
+
+2026-12-20T09:09:04.630987+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+0 / 1046528
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid1 loop2[2] loop1[1]
+      523264 blocks super 1.2 [2/1] [_U]
+      [>....................]  recovery =  1.7% (9472/523264) finish=0.9min speed=9472K/sec
+      
+unused devices: <none>
+fio-recovery write samples=34 first=9472 last=75264
+fio-recovery write mdstat-blocks=9472,9472,9472,9472,15040,17152,17152,17152,17152,26240,26240,26240,26240,32896,32896,32896,32896,42496,42496,42496,42496,49280,49280,49280,49280,51776,59008,59008,59008,59008,65536,65664,65664,75264
+2026-12-20T09:09:13.175072+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+131072 / 1046528
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid1 loop2[2] loop1[1]
+      523264 blocks super 1.2 [2/1] [_U]
+      [==>..................]  recovery = 14.3% (75264/523264) finish=0.7min speed=9408K/sec
+      
+unused devices: <none>
+2026-12-20T09:09:13.197318+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+131072 / 1046528
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid1 loop2[2] loop1[1]
+      523264 blocks super 1.2 [2/1] [_U]
+      [==>..................]  recovery = 14.3% (75264/523264) finish=0.7min speed=9408K/sec
+      
+unused devices: <none>
+fio-recovery read samples=34 first=75264 last=141184
+fio-recovery read mdstat-blocks=75264,75264,75264,83840,83840,83840,83840,91904,91904,91904,91904,98432,98432,98432,98432,108544,108544,108544,108544,116224,116224,116224,116224,124032,124032,124032,124032,131200,131200,131200,131200,141184,141184,141184
+2026-12-20T09:09:21.718098+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+262144 / 1046528
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid1 loop2[2] loop1[1]
+      523264 blocks super 1.2 [2/1] [_U]
+      [=====>...............]  recovery = 26.8% (141184/523264) finish=0.7min speed=8304K/sec
+      
+unused devices: <none>
+2026-12-20T09:09:23.333764+00:00 mdadm --detail /dev/md/b3cm_rk1t3
+/dev/md/b3cm_rk1t3:
+           Version : 1.2
+     Creation Time : Sun Dec 20 09:08:36 2026
+        Raid Level : raid1
+        Array Size : 523264 (511.00 MiB 535.82 MB)
+     Used Dev Size : 523264 (511.00 MiB 535.82 MB)
+      Raid Devices : 2
+     Total Devices : 2
+       Persistence : Superblock is persistent
+
+       Update Time : Sun Dec 20 09:09:23 2026
+             State : clean 
+    Active Devices : 2
+   Working Devices : 2
+    Failed Devices : 0
+     Spare Devices : 0
+
+Consistency Policy : resync
+
+              Name : any:b3cm_rk1t3
+              UUID : 6d1f69c6:44505445:836c99c7:0e967ec6
+            Events : 40
+
+    Number   Major   Minor   RaidDevice State
+       2       7        2        0      active sync   /dev/loop2
+       1       7        1        1      active sync   /dev/loop1
+2026-12-20T09:09:23.343860+00:00 echo Data integrity verified
+Data integrity verified
+2026-12-20T09:09:23.511001+00:00 echo Temporary array and loop devices removed
+Temporary array and loop devices removed

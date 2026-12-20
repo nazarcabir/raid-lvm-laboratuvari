@@ -78,6 +78,8 @@ def main():
     write(args.output / "fio-ham.csv", rows)
     write(args.output / "fio-ozet.csv", summary)
 
+    import matplotlib
+    matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     for metric in METRICS:
         figure, ax = plt.subplots(figsize=(11, 6), layout="constrained")

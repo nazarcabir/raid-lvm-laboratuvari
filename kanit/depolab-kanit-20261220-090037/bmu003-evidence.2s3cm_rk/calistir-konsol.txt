@@ -1,0 +1,91 @@
+EVIDENCE=/var/tmp/bmu003-evidence.2s3cm_rk
+mdadm: stopped /dev/md/b3cm_rk0t1
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk1t1
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk1t1
+mdadm: added /dev/loop2
+mdadm: stopped /dev/md/b3cm_rk1t1
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk5t1
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk5t1
+mdadm: added /dev/loop3
+mdadm: stopped /dev/md/b3cm_rk5t1
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk10t1
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk10t1
+mdadm: added /dev/loop4
+mdadm: stopped /dev/md/b3cm_rk10t1
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+mdadm: stopped /dev/md/b3cm_rk0t2
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk1t2
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk1t2
+mdadm: added /dev/loop2
+mdadm: stopped /dev/md/b3cm_rk1t2
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk5t2
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk5t2
+mdadm: added /dev/loop3
+mdadm: stopped /dev/md/b3cm_rk5t2
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk10t2
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk10t2
+mdadm: added /dev/loop4
+mdadm: stopped /dev/md/b3cm_rk10t2
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+mdadm: stopped /dev/md/b3cm_rk0t3
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk1t3
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk1t3
+mdadm: added /dev/loop2
+mdadm: stopped /dev/md/b3cm_rk1t3
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk5t3
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk5t3
+mdadm: added /dev/loop3
+mdadm: stopped /dev/md/b3cm_rk5t3
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk10t3
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk10t3
+mdadm: added /dev/loop4
+mdadm: stopped /dev/md/b3cm_rk10t3
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+mdadm: stopped /dev/md/b3cm_rk0t4
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk1t4
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk1t4
+mdadm: added /dev/loop2
+mdadm: stopped /dev/md/b3cm_rk1t4
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk5t4
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk5t4
+mdadm: added /dev/loop3
+mdadm: stopped /dev/md/b3cm_rk5t4
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk10t4
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk10t4
+mdadm: added /dev/loop4
+mdadm: stopped /dev/md/b3cm_rk10t4
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+mdadm: stopped /dev/md/b3cm_rk0t5
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk1t5
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk1t5
+mdadm: added /dev/loop2
+mdadm: stopped /dev/md/b3cm_rk1t5
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk5t5
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk5t5
+mdadm: added /dev/loop3
+mdadm: stopped /dev/md/b3cm_rk5t5
+mdadm: set /dev/loop0 faulty in /dev/md/b3cm_rk10t5
+mdadm: hot removed /dev/loop0 from /dev/md/b3cm_rk10t5
+mdadm: added /dev/loop4
+mdadm: stopped /dev/md/b3cm_rk10t5
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.
+  WARNING: This metadata update is NOT backed up.

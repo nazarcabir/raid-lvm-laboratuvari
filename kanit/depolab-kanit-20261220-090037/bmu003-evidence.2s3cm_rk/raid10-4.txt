@@ -1,0 +1,146 @@
+2026-12-20T09:14:05.029977+00:00 mdadm --create /dev/md/b3cm_rk10t4 --metadata=1.2 --homehost=any --level=10 --raid-devices=4 --layout=n2 --run /dev/loop0 /dev/loop1 /dev/loop2 /dev/loop3
+mdadm: array /dev/md/b3cm_rk10t4 started.
+2026-12-20T09:14:10.697110+00:00 blockdev --getsize64 /dev/md/b3cm_rk10t4
+1069547520
+2026-12-20T09:14:10.698696+00:00 mdadm --detail /dev/md/b3cm_rk10t4
+/dev/md/b3cm_rk10t4:
+           Version : 1.2
+     Creation Time : Sun Dec 20 09:14:05 2026
+        Raid Level : raid10
+        Array Size : 1044480 (1020.00 MiB 1069.55 MB)
+     Used Dev Size : 522240 (510.00 MiB 534.77 MB)
+      Raid Devices : 4
+     Total Devices : 4
+       Persistence : Superblock is persistent
+
+       Update Time : Sun Dec 20 09:14:10 2026
+             State : active 
+    Active Devices : 4
+   Working Devices : 4
+    Failed Devices : 0
+     Spare Devices : 0
+
+            Layout : near=2
+        Chunk Size : 512K
+
+Consistency Policy : resync
+
+              Name : any:b3cm_rk10t4
+              UUID : ffff4d30:c1b2f113:ded48a8b:07e89613
+            Events : 18
+
+    Number   Major   Minor   RaidDevice State
+       0       7        0        0      active sync set-A   /dev/loop0
+       1       7        1        1      active sync set-B   /dev/loop1
+       2       7        2        2      active sync set-A   /dev/loop2
+       3       7        3        3      active sync set-B   /dev/loop3
+2026-12-20T09:14:35.688538+00:00 mdadm --manage /dev/md/b3cm_rk10t4 --fail /dev/loop0
+
+2026-12-20T09:14:35.691893+00:00 mdadm --manage /dev/md/b3cm_rk10t4 --remove /dev/loop0
+
+2026-12-20T09:14:35.722926+00:00 mdadm --detail /dev/md/b3cm_rk10t4
+/dev/md/b3cm_rk10t4:
+           Version : 1.2
+     Creation Time : Sun Dec 20 09:14:05 2026
+        Raid Level : raid10
+        Array Size : 1044480 (1020.00 MiB 1069.55 MB)
+     Used Dev Size : 522240 (510.00 MiB 534.77 MB)
+      Raid Devices : 4
+     Total Devices : 3
+       Persistence : Superblock is persistent
+
+       Update Time : Sun Dec 20 09:14:35 2026
+             State : clean, degraded 
+    Active Devices : 3
+   Working Devices : 3
+    Failed Devices : 0
+     Spare Devices : 0
+
+            Layout : near=2
+        Chunk Size : 512K
+
+Consistency Policy : resync
+
+              Name : any:b3cm_rk10t4
+              UUID : ffff4d30:c1b2f113:ded48a8b:07e89613
+            Events : 20
+
+    Number   Major   Minor   RaidDevice State
+       -       0        0        0      removed
+       1       7        1        1      active sync set-B   /dev/loop1
+       2       7        2        2      active sync set-A   /dev/loop2
+       3       7        3        3      active sync set-B   /dev/loop3
+2026-12-20T09:14:35.731670+00:00 mdadm --manage /dev/md/b3cm_rk10t4 --add /dev/loop4
+
+2026-12-20T09:14:35.850992+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+65408 / 1044480
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid10 loop4[4] loop3[3] loop2[2] loop1[1]
+      1044480 blocks super 1.2 512K chunks 2 near-copies [4/3] [_UUU]
+      [=>...................]  recovery =  6.1% (32704/522240) finish=0.2min speed=32704K/sec
+      
+unused devices: <none>
+fio-recovery write samples=34 first=32704 last=73920
+fio-recovery write mdstat-blocks=32704,32704,32768,32768,32768,32768,32768,32768,32768,32768,32768,32768,32768,32768,32768,32768,32768,46208,46208,46208,46208,49280,49280,49280,49280,50176,57472,57472,57472,57472,65408,65664,65664,73920
+2026-12-20T09:14:44.384290+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+130816 / 1044480
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid10 loop4[4] loop3[3] loop2[2] loop1[1]
+      1044480 blocks super 1.2 512K chunks 2 near-copies [4/3] [_UUU]
+      [==>..................]  recovery = 14.1% (73984/522240) finish=0.8min speed=9248K/sec
+      
+unused devices: <none>
+2026-12-20T09:14:44.390155+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+130816 / 1044480
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid10 loop4[4] loop3[3] loop2[2] loop1[1]
+      1044480 blocks super 1.2 512K chunks 2 near-copies [4/3] [_UUU]
+      [==>..................]  recovery = 14.1% (73984/522240) finish=0.8min speed=9248K/sec
+      
+unused devices: <none>
+fio-recovery read samples=34 first=73984 last=144384
+fio-recovery read mdstat-blocks=73984,73984,73984,73984,83968,83968,83968,83968,93184,93184,98112,98432,98432,98432,98432,115200,115200,115200,115200,115200,115200,115200,115200,120448,130944,130944,131200,131200,131200,131200,144384,144384,144384,144384
+2026-12-20T09:14:52.956276+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+327040 / 1044480
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid10 loop4[4] loop3[3] loop2[2] loop1[1]
+      1044480 blocks super 1.2 512K chunks 2 near-copies [4/3] [_UUU]
+      [======>..............]  recovery = 31.2% (163520/522240) finish=0.6min speed=9618K/sec
+      
+unused devices: <none>
+2026-12-20T09:14:54.589877+00:00 mdadm --detail /dev/md/b3cm_rk10t4
+/dev/md/b3cm_rk10t4:
+           Version : 1.2
+     Creation Time : Sun Dec 20 09:14:05 2026
+        Raid Level : raid10
+        Array Size : 1044480 (1020.00 MiB 1069.55 MB)
+     Used Dev Size : 522240 (510.00 MiB 534.77 MB)
+      Raid Devices : 4
+     Total Devices : 4
+       Persistence : Superblock is persistent
+
+       Update Time : Sun Dec 20 09:14:54 2026
+             State : clean 
+    Active Devices : 4
+   Working Devices : 4
+    Failed Devices : 0
+     Spare Devices : 0
+
+            Layout : near=2
+        Chunk Size : 512K
+
+Consistency Policy : resync
+
+              Name : any:b3cm_rk10t4
+              UUID : ffff4d30:c1b2f113:ded48a8b:07e89613
+            Events : 41
+
+    Number   Major   Minor   RaidDevice State
+       4       7        4        0      active sync set-A   /dev/loop4
+       1       7        1        1      active sync set-B   /dev/loop1
+       2       7        2        2      active sync set-A   /dev/loop2
+       3       7        3        3      active sync set-B   /dev/loop3
+2026-12-20T09:14:54.616281+00:00 echo Data integrity verified
+Data integrity verified
+2026-12-20T09:14:54.969367+00:00 echo Temporary array and loop devices removed
+Temporary array and loop devices removed

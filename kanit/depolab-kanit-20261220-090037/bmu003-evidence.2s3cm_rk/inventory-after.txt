@@ -1,0 +1,16 @@
+2026-12-20T09:19:37.813268+00:00 lsblk -b -o NAME,TYPE,SIZE,HCTL,MODEL,FSTYPE,MOUNTPOINT
+NAME   TYPE        SIZE HCTL       MODEL           FSTYPE MOUNTPOINT
+sda    disk 25769803776 0:0:0:0    Virtual Disk           
+|-sda1 part  1127219200                            vfat   /boot/efi
+`-sda2 part 24640487424                            ext4   /
+sdb    disk  2214592512 0:0:0:10   Virtual Disk    ext4   
+sdc    disk  2281701376 0:0:0:11   Virtual Disk    ext4   
+sdd    disk  2348810240 0:0:0:12   Virtual Disk    ext4   
+sde    disk  2415919104 0:0:0:13   Virtual Disk    ext4   
+sr0    rom   1073741312 0:0:0:1    Virtual DVD-ROM        
+sr1    rom   1073741312 0:0:0:2    Virtual DVD-ROM
+2026-12-20T09:19:37.824945+00:00 cat /proc/mdstat
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+unused devices: <none>
+2026-12-20T09:19:37.827358+00:00 dmsetup ls
+No devices found

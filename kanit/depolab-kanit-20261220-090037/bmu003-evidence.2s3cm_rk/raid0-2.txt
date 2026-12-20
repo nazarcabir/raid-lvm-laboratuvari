@@ -1,0 +1,37 @@
+2026-12-20T09:04:24.200758+00:00 mdadm --create /dev/md/b3cm_rk0t2 --metadata=1.2 --homehost=any --level=0 --raid-devices=2 --run /dev/loop0 /dev/loop1
+mdadm: array /dev/md/b3cm_rk0t2 started.
+2026-12-20T09:04:24.367282+00:00 blockdev --getsize64 /dev/md/b3cm_rk0t2
+1069547520
+2026-12-20T09:04:24.369086+00:00 mdadm --detail /dev/md/b3cm_rk0t2
+/dev/md/b3cm_rk0t2:
+           Version : 1.2
+     Creation Time : Sun Dec 20 09:04:24 2026
+        Raid Level : raid0
+        Array Size : 1044480 (1020.00 MiB 1069.55 MB)
+      Raid Devices : 2
+     Total Devices : 2
+       Persistence : Superblock is persistent
+
+       Update Time : Sun Dec 20 09:04:24 2026
+             State : clean 
+    Active Devices : 2
+   Working Devices : 2
+    Failed Devices : 0
+     Spare Devices : 0
+
+            Layout : original
+        Chunk Size : 512K
+
+Consistency Policy : none
+
+              Name : any:b3cm_rk0t2
+              UUID : 3d55a3c1:a3deac35:35e41754:37b3de59
+            Events : 0
+
+    Number   Major   Minor   RaidDevice State
+       0       7        0        0      active sync   /dev/loop0
+       1       7        1        1      active sync   /dev/loop1
+2026-12-20T09:04:49.306134+00:00 echo Data integrity verified
+Data integrity verified
+2026-12-20T09:04:49.406428+00:00 echo Temporary array and loop devices removed
+Temporary array and loop devices removed

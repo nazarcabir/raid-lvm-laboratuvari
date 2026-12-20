@@ -1,0 +1,143 @@
+2026-12-20T09:05:36.321546+00:00 mdadm --create /dev/md/b3cm_rk5t2 --metadata=1.2 --homehost=any --level=5 --raid-devices=3 --run /dev/loop0 /dev/loop1 /dev/loop2
+mdadm: array /dev/md/b3cm_rk5t2 started.
+2026-12-20T09:05:38.914427+00:00 blockdev --getsize64 /dev/md/b3cm_rk5t2
+1069547520
+2026-12-20T09:05:38.916481+00:00 mdadm --detail /dev/md/b3cm_rk5t2
+/dev/md/b3cm_rk5t2:
+           Version : 1.2
+     Creation Time : Sun Dec 20 09:05:36 2026
+        Raid Level : raid5
+        Array Size : 1044480 (1020.00 MiB 1069.55 MB)
+     Used Dev Size : 522240 (510.00 MiB 534.77 MB)
+      Raid Devices : 3
+     Total Devices : 3
+       Persistence : Superblock is persistent
+
+       Update Time : Sun Dec 20 09:05:38 2026
+             State : active 
+    Active Devices : 3
+   Working Devices : 3
+    Failed Devices : 0
+     Spare Devices : 0
+
+            Layout : left-symmetric
+        Chunk Size : 512K
+
+Consistency Policy : resync
+
+              Name : any:b3cm_rk5t2
+              UUID : 030bb28b:4c539f06:03f1e698:e8068b48
+            Events : 19
+
+    Number   Major   Minor   RaidDevice State
+       0       7        0        0      active sync   /dev/loop0
+       1       7        1        1      active sync   /dev/loop1
+       3       7        2        2      active sync   /dev/loop2
+2026-12-20T09:06:03.862019+00:00 mdadm --manage /dev/md/b3cm_rk5t2 --fail /dev/loop0
+
+2026-12-20T09:06:03.867059+00:00 mdadm --manage /dev/md/b3cm_rk5t2 --remove /dev/loop0
+
+2026-12-20T09:06:03.900928+00:00 mdadm --detail /dev/md/b3cm_rk5t2
+/dev/md/b3cm_rk5t2:
+           Version : 1.2
+     Creation Time : Sun Dec 20 09:05:36 2026
+        Raid Level : raid5
+        Array Size : 1044480 (1020.00 MiB 1069.55 MB)
+     Used Dev Size : 522240 (510.00 MiB 534.77 MB)
+      Raid Devices : 3
+     Total Devices : 2
+       Persistence : Superblock is persistent
+
+       Update Time : Sun Dec 20 09:06:03 2026
+             State : clean, degraded 
+    Active Devices : 2
+   Working Devices : 2
+    Failed Devices : 0
+     Spare Devices : 0
+
+            Layout : left-symmetric
+        Chunk Size : 512K
+
+Consistency Policy : resync
+
+              Name : any:b3cm_rk5t2
+              UUID : 030bb28b:4c539f06:03f1e698:e8068b48
+            Events : 21
+
+    Number   Major   Minor   RaidDevice State
+       -       0        0        0      removed
+       1       7        1        1      active sync   /dev/loop1
+       3       7        2        2      active sync   /dev/loop2
+2026-12-20T09:06:03.907306+00:00 mdadm --manage /dev/md/b3cm_rk5t2 --add /dev/loop3
+
+2026-12-20T09:06:04.022552+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+0 / 1044480
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid5 loop3[4] loop2[3] loop1[1]
+      1044480 blocks super 1.2 level 5, 512k chunk, algorithm 2 [3/2] [_UU]
+      [>....................]  recovery =  1.7% (9344/522240) finish=0.9min speed=9344K/sec
+      
+unused devices: <none>
+fio-recovery write samples=34 first=9344 last=65288
+fio-recovery write mdstat-blocks=9344,9344,9344,9344,12996,17920,17920,17920,17920,25984,25984,25984,25984,31148,32644,32644,32644,41216,41216,41216,41216,49792,49792,49792,49792,49792,57600,57600,57600,57600,63324,65288,65288,65288
+2026-12-20T09:06:12.555746+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+130576 / 1044480
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid5 loop3[4] loop2[3] loop1[1]
+      1044480 blocks super 1.2 level 5, 512k chunk, algorithm 2 [3/2] [_UU]
+      [==>..................]  recovery = 14.2% (75008/522240) finish=0.7min speed=9376K/sec
+      
+unused devices: <none>
+2026-12-20T09:06:12.557513+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+130576 / 1044480
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid5 loop3[4] loop2[3] loop1[1]
+      1044480 blocks super 1.2 level 5, 512k chunk, algorithm 2 [3/2] [_UU]
+      [==>..................]  recovery = 14.2% (75008/522240) finish=0.7min speed=9376K/sec
+      
+unused devices: <none>
+fio-recovery read samples=34 first=75008 last=140800
+fio-recovery read mdstat-blocks=75008,75008,75008,75008,82560,82560,91264,91264,91264,91264,95444,99584,99584,99584,99584,107904,107904,107904,107904,116480,116480,116480,116480,124544,124544,124544,124544,130576,132736,132736,132736,140800,140800,140800
+2026-12-20T09:06:21.084008+00:00 cat /sys/block/md127/md/sync_completed /proc/mdstat
+261152 / 1044480
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md127 : active raid5 loop3[4] loop2[3] loop1[1]
+      1044480 blocks super 1.2 level 5, 512k chunk, algorithm 2 [3/2] [_UU]
+      [=====>...............]  recovery = 26.9% (140800/522240) finish=0.7min speed=8282K/sec
+      
+unused devices: <none>
+2026-12-20T09:06:24.510733+00:00 mdadm --detail /dev/md/b3cm_rk5t2
+/dev/md/b3cm_rk5t2:
+           Version : 1.2
+     Creation Time : Sun Dec 20 09:05:36 2026
+        Raid Level : raid5
+        Array Size : 1044480 (1020.00 MiB 1069.55 MB)
+     Used Dev Size : 522240 (510.00 MiB 534.77 MB)
+      Raid Devices : 3
+     Total Devices : 3
+       Persistence : Superblock is persistent
+
+       Update Time : Sun Dec 20 09:06:24 2026
+             State : clean 
+    Active Devices : 3
+   Working Devices : 3
+    Failed Devices : 0
+     Spare Devices : 0
+
+            Layout : left-symmetric
+        Chunk Size : 512K
+
+Consistency Policy : resync
+
+              Name : any:b3cm_rk5t2
+              UUID : 030bb28b:4c539f06:03f1e698:e8068b48
+            Events : 42
+
+    Number   Major   Minor   RaidDevice State
+       4       7        3        0      active sync   /dev/loop3
+       1       7        1        1      active sync   /dev/loop1
+       3       7        2        2      active sync   /dev/loop2
+2026-12-20T09:06:24.538894+00:00 echo Data integrity verified
+Data integrity verified
+2026-12-20T09:06:24.762132+00:00 echo Temporary array and loop devices removed
+Temporary array and loop devices removed
