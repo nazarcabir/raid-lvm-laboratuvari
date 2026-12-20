@@ -41,7 +41,7 @@ Dört disk ve sudo yetkisi ön kontrolden geçti. Katalog serisi beş turda tama
 
 | Görev | Kanıt |
 |---|---|
-| RAID 0/1/5 kapasitesi ve üye arızası | [Özgün 20 deney](sonuclar/ham-olcumler.csv) ve teslim paketindeki `2-Rapor/Deney-Kanitlari` terminal kayıtları. RAID 0 eksik üyeyle başlamadı. RAID 1/5’te dosya karşılaştırması geçti. |
+| RAID 0/1/5 kapasitesi ve üye arızası | [Özgün 20 deney](sonuclar/ham-olcumler.csv) ve teslim paketindeki `1-Kod/Deney-Kanitlari` terminal kayıtları. RAID 0 eksik üyeyle başlamadı. RAID 1/5’te dosya karşılaştırması geçti. |
 | RAID 10, canlı üye çıkarma ve veri bütünlüğü | [RAID 10 terminal izi](kanit/depolab-kanit-20261220-090037/bmu003-evidence.2s3cm_rk/raid10-1.txt). Dört üye, tek üye arızası, yeniden kurma ve son blok karşılaştırması kaydedildi. |
 | Dört disk ve sistem diskinin ayrımı | [Başlangıç](kanit/depolab-kanit-20261220-090037/bmu003-evidence.2s3cm_rk/inventory.txt) ve [temizleme sonrası envanter](kanit/depolab-kanit-20261220-090037/bmu003-evidence.2s3cm_rk/inventory-after.txt). |
 | RAID 0/1/5/10 fio ve etkin yeniden kurma | [80 fio ölçümü](sonuclar/fio-ham.csv) ve [ham terminal/JSON kayıtları](kanit/depolab-kanit-20261220-090037/bmu003-evidence.2s3cm_rk). Yeniden kurma sırasında RAID 1/5/10 için toplam 30 okuma/yazma penceresinde ilerleme kaydedildi. |

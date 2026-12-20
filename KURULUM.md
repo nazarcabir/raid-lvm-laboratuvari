@@ -1,20 +1,16 @@
 # Kurulum
 
-## Windows ve çevrimdışı hazırlık
+## Windows kurulumu
 
-Python 3.10 veya üstü ile [README.md](README.md) adımlarını uygula. İlk kurulum için internet bağlantısı veya önceden indirilmiş Python paketleri gerekir. Demo bilgisayarıyla aynı Python sürümü ve mimarisine sahip bir Windows sisteminde aşağıdaki indirme komutunu çalıştır.
-
-```powershell
-python -m pip download --only-binary=:all: -r requirements.txt -d wheels
-```
-
-`wheels` klasörünü projeyle birlikte hedef bilgisayara kopyala. Orada sanal ortamı oluşturup paketleri yerelden kur.
+Python 3.10 veya üstüyle kod klasöründe `BASLAT.bat` çalıştır. İlk Flask kurulumu için internet gerekir. PowerShell ile eşdeğer kurulum:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --no-index --find-links wheels -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe app.py
 ```
+
+İnternetsiz ve Python’sız gösterim için `DEMO_YEDEK/SIMULASYON.html` dosyasını doğrudan tarayıcıda aç. Bu ekran blok düzeninin simülasyonudur. Gerçek Ubuntu ölçümleri `sonuclar/` ve `kanit/` altında bulunur.
 
 ## Ubuntu sanal makinesi
 

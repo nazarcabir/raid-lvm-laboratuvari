@@ -6,13 +6,13 @@ if not exist ".venv\Scripts\python.exe" (
     if errorlevel 1 (
         python -m venv .venv
     ) else (
-        py -3.13 -m venv .venv
+        py -3 -m venv .venv
     )
     if errorlevel 1 goto fallback
 )
 ".venv\Scripts\python.exe" -I -c "import flask" >nul 2>nul
 if errorlevel 1 (
-    ".venv\Scripts\python.exe" -m pip install --no-index --find-links wheels -r requirements.txt
+    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
     if errorlevel 1 goto fallback
 )
 ".venv\Scripts\python.exe" tools\tarayici_ac.py --mevcut

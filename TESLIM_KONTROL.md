@@ -11,5 +11,4 @@
 - 20 özgün deney ve mevcut grafikler doğrulandı.
 - Kaynak kodu ve doğrulanmış ölçüm tabloları herkese açık GitHub deposuna yüklendi. [GitHub](https://github.com/nazarcabir/raid-lvm-laboratuvari)
 - Yeni Ubuntu konuğunda sudo ve dört disk doğrulandı. olc.sh uçtan uca çalıştı. RAID 10, fio, RAID yeniden kurma ve LVM snapshot serisi tamamlandı. [Ham kanıtlar](kanit/depolab-kanit-20261220-090037) ve [fio sonuçları](sonuclar/fio-ozet.md).
-- Teslim ZIP’inde kaynak ve katalog deneyleri `1-Kod`, rapor ve önceki deney kanıtları `2-Rapor`, PowerPoint `3-Sunum` içindedir. Dosya özetleri `1-Kod/MANIFEST.sha256` dosyasındadır.
-
+- Teslim ZIP’inde kaynaklar ve bütün deney kanıtları `1-Kod`, PDF `2-Rapor`, PowerPoint `3-Sunum` içindedir. Dosya özetleri `1-Kod/MANIFEST.sha256` dosyasındadır.

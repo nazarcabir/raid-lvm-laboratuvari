@@ -24,3 +24,16 @@ Ubuntu hazır olduğunda proje dosyaları VM’ye aktarılır. Kurulumu ve labor
 
 - [Microsoft Hyper-V kurulum kılavuzu](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/Install-Hyper-V)
 - [Ubuntu Server kurulum kılavuzu](https://documentation.ubuntu.com/server/tutorial/basic-installation/)
+
+## 3. Sunum öncesi checkpoint
+
+1. Hyper-V Yöneticisi’nde katalog deneylerinin yapıldığı **DepoLab-Ubuntu-Yeni** VM’sini seç. Deney çalışıyorsa bitmesini ve geçici aygıtların temizlenmesini bekle. Ubuntu açıksa normal şekilde kapat.
+2. Sistem diski ve dört laboratuvar VHDX’inin bağlı olduğunu doğrula. VM’ye sağ tıkla, **Checkpoint** seç ve oluşan kaydı **Katalog003-Sunum-Oncesi** olarak adlandır.
+3. Checkpoint’in adı ve oluşturma zamanını Hyper-V Yöneticisi’nde doğrula. Yetkili PowerShell ile eşdeğer işlem:
+
+   ```powershell
+   Checkpoint-VM -Name 'DepoLab-Ubuntu-Yeni' -SnapshotName 'Katalog003-Sunum-Oncesi'
+   Get-VMCheckpoint -VMName 'DepoLab-Ubuntu-Yeni' -Name 'Katalog003-Sunum-Oncesi'
+   ```
+
+Checkpoint dosyaları Hyper-V konumunda kalır. Teslim için doğrulanan deney kanıtlarını kullan. [Microsoft checkpoint kılavuzu](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/user-guide/checkpoints)

@@ -4,7 +4,7 @@
 
 Her deney kendi geçici imajlarını kullanır. RAID deneyinde önce `mdadm --detail` ile üye durumunu oku. RAID 0 için eksik üyeyle başlatma hatasını, RAID 1 ve 5 için salt okunur bağlamadan sonraki dosya karşılaştırmasını ara. LVM deneyinde `LV bayt` ve `ext4 bayt` değerlerini ayrı ayrı karşılaştır.
 
-Teslim paketindeki `2-Rapor/Deney-Kanitlari/ham-olcumler.csv` dosyasında her koşul için beş satır bulunur. `duration_seconds` geçen gerçek süreyi, `guest_cpu_seconds` iki sanal işlemcinin toplam etkin süresini gösterir. CPU süresi arka plan işlerini de içerir. Bayt değerleri kullanılabilir blok kapasitesini gösterir. `exit_code=0` ve `cleanup_ok=1` ilgili oturumun tamamlandığını ve temizlendiğini gösterir.
+Teslim paketindeki `1-Kod/Deney-Kanitlari/ham-olcumler.csv` dosyasında her koşul için beş satır bulunur. `duration_seconds` geçen gerçek süreyi, `guest_cpu_seconds` iki sanal işlemcinin toplam etkin süresini gösterir. CPU süresi arka plan işlerini de içerir. Bayt değerleri kullanılabilir blok kapasitesini gösterir. `exit_code=0` ve `cleanup_ok=1` ilgili oturumun tamamlandığını ve temizlendiğini gösterir.
 
 ## Önce iki farklı soruyu düşün
 
@@ -40,4 +40,3 @@ XOR, her bit çifti farklıysa 1, aynıysa 0 verir. Örnekte A=5 (101), B=3 (011
 | `tools/cevrimdisi_demo.py` | Aynı HTML, CSS ve JavaScript’i tek bir yerel HTML dosyasında toplar. |
 
 İlk provada RAID 0, 1 ve 5’i sırayla seç, her seviyede arıza uygula ve son cümleyi kendi kelimelerinle açıkla. Sonra LVM düğmesine basıp hem LV hem VG değerinin nasıl değiştiğini anlat.
-

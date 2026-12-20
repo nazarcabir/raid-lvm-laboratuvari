@@ -30,8 +30,15 @@ GEREKLI = ["README.md", "PROJE_RAPORU.md", "KATALOG_003.md", "TESLIM_KONTROL.md"
            "tools/katalog-analizi.py", "sonuclar/ham-olcumler.csv", "sonuclar/olcum-ozeti.csv",
            "sonuclar/olcumler.png", "sonuclar/fio-ham.csv", "sonuclar/fio-ozet.csv", "sonuclar/fio-ozet.md"]
 GRAFIKLER = ["sonuclar/fio-mib_s.png", "sonuclar/fio-iops.png", "sonuclar/fio-mean_latency_us.png"]
-YASAK = re.compile(r"(\.vhdx|\.avhdx|\.iso|\.pem|\.key|\.env|id_ed25519|known-hosts|\.zip|\.tar\.gz|\.tar\.gz\.sha256)$|(^|/)\.git/", re.I)
-OFIS = (".docx", ".pdf", ".pptx")
+YASAK = re.compile(
+    r"(?:\.vhdx?|\.avhdx?|\.vmdk|\.vdi|\.qcow2|\.ova|\.ovf|\.iso|\.whl|\.pyc|\.docx"
+    r"|\.pem|\.key|\.zip|\.vmcx|\.vmrs|\.vmgs|\.vsv|\.bin|\.partial)$"
+    r"|(?:^|/)(?:\.env[^/]*|id_ed25519[^/]*|[^/]*known-hosts|\.git|\.venv|venv|wheels|"
+    r"site-packages|node_modules|__pycache__|\.pytest_cache)(?:/|$)|(?:^|/)~\$",
+    re.I,
+)
+KANIT_ARSIV_ADI = re.compile(r"depolab-kanit-\d{8}-\d{6}\.tar\.gz")
+OFIS = (".pdf", ".pptx")
 METIN = ["README.md", "PROJE_RAPORU.md", "TESLIM_KONTROL.md", "KATALOG_003.md", "DENEYI_YENIDEN_URET.md"]
 
 
@@ -129,24 +136,46 @@ def dosya_listesi():
         izli = subprocess.run(["git", "-C", str(KOK), "ls-files", "-z"], check=True,
                               stdout=subprocess.PIPE).stdout.decode().split("\0")
     except (OSError, subprocess.CalledProcessError):
-        izli = [str(p.relative_to(KOK)).replace("\\", "/") for p in KOK.rglob("*")
-                if p.is_file() and not {".git", ".venv", "__pycache__"} & set(p.parts)]
-    yollar = {y for y in izli if y and (KOK / y).is_file()}
+        izli = GEREKLI + METIN + [
+            "BASLAT.bat", "app.py", "requirements.txt", "KURULUM.md", "HYPERV_KURULUM.md",
+            "SUNUM_METNI.md", "HOCA_SORULARI.md", "PROJEYI_OGREN.md",
+        ]
+        izli += [p.relative_to(KOK).as_posix()
+                 for ad in ("DEMO_YEDEK", "lab", "static", "templates", "tests", "tools")
+                 for p in (KOK / ad).rglob("*") if p.is_file()]
+    yollar = {y for y in izli if y and (KOK / y).is_file()
+              and not y.endswith((".tar.gz", ".tar.gz.sha256"))}
     # Use the current root source and reports, with both generations of terminal evidence.
     rapor = TESLIM / "2-Rapor"
     for klasor in (SONUC, KANIT, rapor / "Deney-Kanitlari", rapor / "olc-uc-tan-uca"):
         if klasor.is_dir():
             yollar |= {str(p.relative_to(KOK)).replace("\\", "/") for p in klasor.rglob("*") if p.is_file()}
-    for klasor, uzantilar in ((rapor, {".docx", ".pdf"}), (TESLIM / "3-Sunum", {".pptx"})):
+    for klasor, uzantilar in ((rapor, {".pdf"}), (TESLIM / "3-Sunum", {".pptx"})):
         yollar |= {p.relative_to(KOK).as_posix() for p in klasor.glob("*")
                    if p.is_file() and p.suffix.lower() in uzantilar}
-    yollar |= {f"wheels/{path.name}" for path in (KOK / "wheels").glob("*.whl") if path.is_file()}
+    for arsiv in (TESLIM / "4-Kanit").glob("*.tar.gz"):
+        if not KANIT_ARSIV_ADI.fullmatch(arsiv.name):
+            continue
+        yan_dosya = arsiv.with_name(arsiv.name + ".sha256")
+        ozet = hashlib.sha256(arsiv.read_bytes()).hexdigest()
+        if not yan_dosya.is_file() or yan_dosya.read_text(encoding="utf-8").split() != [ozet, arsiv.name]:
+            cik(f"Ham kanıt arşivinin SHA-256 doğrulaması başarısız: {arsiv.name}")
+        yollar.update((arsiv.relative_to(KOK).as_posix(), yan_dosya.relative_to(KOK).as_posix()))
     return sorted(y for y in yollar if not YASAK.search(y))
 
 
-def zip_olustur(grafik_sart):
+def arsiv_yolu(yol):
+    if yol.startswith(("TESLIM/2-Rapor/Deney-Kanitlari/", "TESLIM/2-Rapor/olc-uc-tan-uca/")):
+        return "1-Kod/" + yol.removeprefix("TESLIM/2-Rapor/")
+    if yol.startswith("TESLIM/4-Kanit/"):
+        return "1-Kod/kanit/arsivler/" + yol.removeprefix("TESLIM/4-Kanit/")
+    if yol.startswith("TESLIM/"):
+        return yol.removeprefix("TESLIM/")
+    return f"1-Kod/{yol}"
+
+
+def zip_olustur(grafik_sart, hedef):
     TESLIM.mkdir(exist_ok=True)
-    hedef = TESLIM / ZIP_ADI
     yollar = dosya_listesi()
     eksik = [y for y in GEREKLI + GRAFIKLER if y not in yollar]
     if eksik:
@@ -165,10 +194,13 @@ def zip_olustur(grafik_sart):
         cik(f"Mevcut ZIP korunuyor. Önce ayrı bir konuma yedekleyin: {hedef}")
     manifest = io.StringIO()
     manifest_ad = "1-Kod/MANIFEST.sha256"
-    with zipfile.ZipFile(hedef, "w", zipfile.ZIP_DEFLATED) as z:
+    hedefler = {y: arsiv_yolu(y) for y in yollar}
+    if len(set(hedefler.values())) != len(hedefler) or manifest_ad in hedefler.values():
+        cik("ZIP dosya yolları çakışıyor.")
+    with zipfile.ZipFile(hedef, "x", zipfile.ZIP_DEFLATED) as z:
         for y in yollar:
             veri = (KOK / y).read_bytes()
-            ad = y.removeprefix("TESLIM/") if y.startswith("TESLIM/") else f"1-Kod/{y}"
+            ad = hedefler[y]
             z.writestr(ad, veri)
             manifest.write(f"{hashlib.sha256(veri).hexdigest()}  {ad}\n")
         z.writestr(manifest_ad, manifest.getvalue())
@@ -177,13 +209,19 @@ def zip_olustur(grafik_sart):
         if z.testzip() is not None:
             cik("ZIP CRC doğrulaması başarısız")
         adlar = set(z.namelist())
+        if {a.split("/", 1)[0] for a in adlar} != {"1-Kod", "2-Rapor", "3-Sunum"}:
+            cik("ZIP üç teslim klasöründen oluşmalıdır.")
+        manifest_adlari = set()
         for satir in z.read(manifest_ad).decode().splitlines():
             ozet, ad = satir.split("  ", 1)
+            manifest_adlari.add(ad)
             if hashlib.sha256(z.read(ad)).hexdigest() != ozet:
                 cik(f"ZIP içeriği uyuşmuyor: {ad}")
+        if manifest_adlari != adlar - {manifest_ad}:
+            cik("MANIFEST tüm ZIP üyelerini kapsamıyor.")
         if any(YASAK.search(a) for a in adlar):
             cik("ZIP yasaklı dosya içeriyor")
-    print(f"[ TAMAM ] {hedef.relative_to(KOK)}: {len(adlar)} dosya, CRC ve SHA-256 doğrulandı")
+    print(f"[ TAMAM ] {hedef}: {len(adlar)} dosya, CRC ve SHA-256 doğrulandı")
     print(f"          SHA-256: {hashlib.sha256(hedef.read_bytes()).hexdigest()}")
     return hedef
 
@@ -192,13 +230,14 @@ def main():
     ayr = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ayr.add_argument("arsiv", nargs="?", type=Path, help="katalog-calistir.sh çıktısı .tar.gz")
     ayr.add_argument("--sadece-zip", action="store_true", help="analizi atla, yalnızca ZIP'i yenile")
+    ayr.add_argument("--cikti", type=Path, default=TESLIM / ZIP_ADI, help="nihai ZIP dosyasının yolu")
     ayr.add_argument("--sentetik-test", action="store_true", help=argparse.SUPPRESS)
     a = ayr.parse_args()
     if a.sadece_zip == bool(a.arsiv):
         ayr.error("ya bir arşiv ya da --sadece-zip ver")
     grafik = isle(a.arsiv, a.sentetik_test) if a.arsiv else all((KOK / g).exists() for g in GRAFIKLER)
     if a.sadece_zip:
-        zip_olustur(grafik)
+        zip_olustur(grafik, a.cikti)
 
 
 if __name__ == "__main__":
