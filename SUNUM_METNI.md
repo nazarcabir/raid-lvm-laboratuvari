@@ -1,16 +1,19 @@
-# Beş Dakikalık Canlı Demo
+# Yedi Dakikalık Sunum
 
 Flask’ı `BASLAT.bat` ile aç. Yanında çevrimdışı HTML ve PDF raporunu hazır tut.
 
 | Süre | Ekran | Konuşma |
 |---|---|---|
-| 00:00–00:25 | Ana sayfa ve mimari şeması | Tarayıcı blok düzenini açıklıyor. Gerçek depolama deneyinde Ubuntu, Linux md ve device mapper kullanıyor. |
-| 00:25–01:00 | RAID 0, arıza ve sıfırlama | Bloklar iki diske şeritleniyor. Üye kaybında şeritlerin bir bölümü eksik kalıyor. |
-| 01:00–01:40 | RAID 1 ve arıza | Aynı blok iki üyede. Tek üye kaldığında kopyadan okuyoruz. |
-| 01:40–02:25 | RAID 5, yer değiştiren P blokları ve arıza | Üç üyede eşlik dönüşümlü. Örnekte 6 XOR 3 işlemi kayıp bloğun 5 olduğunu gösteriyor. |
-| 02:25–03:05 | LVM genişletme ve sıfırlama | İki PV’den VG oluşuyor. LV büyüyünce VG’nin boş alanı azalıyor. |
-| 03:05–04:20 | Tablo 1 ve gerçek terminal kayıtları | RAID 0’ın eksik üyeyle başlatma denemesini, RAID 1/5’te dosya karşılaştırmasını ve LVM’nin önce/sonra değerlerini göster. |
-| 04:20–05:00 | Ölçüm grafiği ve kapanış | Geçen süre ve konuğun etkin CPU süresi için beş tekrarı, ortalamayı ve örnek standart sapmayı açıkla. Sanal ortam ve küçük imajlar sürenin yorumunu sınırlar. |
+| 00:00–00:30 | Slayt 1 | Projenin amacını ve tek üye kaybı deneyini tanıt. |
+| 00:30–01:15 | Slayt 2 | Tarayıcı modelini ve Hyper-V konuğundaki disk düzenini göster. |
+| 01:15–01:45 | Slayt 3 | Dört RAID seviyesinde bir üye kaybının sonucunu karşılaştır. |
+| 01:45–02:05 | Slayt 4 | LV ve ext4 genişletme ölçümlerini açıkla. |
+| 02:05–02:45 | Slayt 5 | Özgün 20 deneyin duvar saati ve CPU ölçümlerini özetle. |
+| 02:45–04:00 | Slayt 6 ve tarayıcı | RAID 5 eşliğini, RAID 10 aynalarını ve LVM genişletmeyi göster. |
+| 04:00–04:40 | Slayt 7 | Sağlıklı RAID 10 okumasını yeniden kurma sırasındaki okumayla karşılaştır. |
+| 04:40–05:20 | Slayt 8 | IOPS grafiğini ve fio sırasında ilerleyen yeniden kurma sayaçlarını göster. |
+| 05:20–06:00 | Slayt 9 | Gecikmeyi ve snapshot açık ve kapalıyken yazma ölçümlerini karşılaştır. |
+| 06:00–07:00 | Kapanış ve sorular | Beş tekrarı ve sanal makine koşullarının ölçümlere etkisini özetle. |
 
 Canlı deney uzarsa `TESLIM/2-Rapor/Deney-Kanitlari` klasöründe `RAID0_1.txt`, `RAID5_1.txt`, `LVM_1.txt` ve `olcumler.png` dosyalarını aç. Bunların önceden kaydedilmiş gerçek Ubuntu çıktıları olduğunu belirt.
 

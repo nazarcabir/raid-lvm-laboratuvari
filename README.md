@@ -52,7 +52,7 @@ Windows x64 teslim paketinde `BASLAT.bat`, Python 3.13 ve paketle gelen çevrimd
 - Katalog deneyleri (fio, RAID 10, rebuild, snapshot) ve teslim ZIP’i için tek akış: [VM_ADIMLARI.md](VM_ADIMLARI.md). VM’de `sudo bash katalog-calistir.sh`, Windows’ta `python tools/teslim-hazirla.py <arşiv>`.
 - [KURULUM.md](KURULUM.md) çevrimdışı hazırlık, Ubuntu kurulumu ve temizleme.
 - [PROJE_RAPORU.md](PROJE_RAPORU.md) mimari, hesaplar ve doğrulama durumu.
-- [SUNUM_METNI.md](SUNUM_METNI.md) 300 saniyelik prova kılavuzu.
+- [SUNUM_METNI.md](SUNUM_METNI.md) 7 dakikalık prova kılavuzu (4 dakika anlatım ve demo, 3 dakika sonuçlar ve sorular).
 - [HOCA_SORULARI.md](HOCA_SORULARI.md) teknik sözlü sınav hazırlığı.
 
 Node.js varsa simülasyon modelini `node tests/model.test.js` ile kontrol et. Ubuntu’da sözdizimi kontrolü için `for f in lab/*.sh; do bash -n "$f" || break; done` çalıştır. Gerçek aygıt kontrolleri RAID ve LVM betiklerinin içinde yer alır.
