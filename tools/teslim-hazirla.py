@@ -164,18 +164,20 @@ def zip_olustur(grafik_sart):
     if hedef.exists():
         cik(f"Mevcut ZIP korunuyor. Önce ayrı bir konuma yedekleyin: {hedef}")
     manifest = io.StringIO()
+    manifest_ad = "1-Kod/MANIFEST.sha256"
     with zipfile.ZipFile(hedef, "w", zipfile.ZIP_DEFLATED) as z:
         for y in yollar:
             veri = (KOK / y).read_bytes()
-            z.writestr(y, veri)
-            manifest.write(f"{hashlib.sha256(veri).hexdigest()}  {y}\n")
-        z.writestr("MANIFEST.sha256", manifest.getvalue())
+            ad = y.removeprefix("TESLIM/") if y.startswith("TESLIM/") else f"1-Kod/{y}"
+            z.writestr(ad, veri)
+            manifest.write(f"{hashlib.sha256(veri).hexdigest()}  {ad}\n")
+        z.writestr(manifest_ad, manifest.getvalue())
     # Doğrulama: yeniden aç, CRC, içerik ve özet karşılaştır
     with zipfile.ZipFile(hedef) as z:
         if z.testzip() is not None:
             cik("ZIP CRC doğrulaması başarısız")
         adlar = set(z.namelist())
-        for satir in z.read("MANIFEST.sha256").decode().splitlines():
+        for satir in z.read(manifest_ad).decode().splitlines():
             ozet, ad = satir.split("  ", 1)
             if hashlib.sha256(z.read(ad)).hexdigest() != ozet:
                 cik(f"ZIP içeriği uyuşmuyor: {ad}")

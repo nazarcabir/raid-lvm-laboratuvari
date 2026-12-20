@@ -1,6 +1,6 @@
 # Yedi Dakikalık Sunum
 
-Flask’ı `BASLAT.bat` ile aç. Yanında çevrimdışı HTML ve PDF raporunu hazır tut.
+Teslim ZIP’ini çıkardıktan sonra `1-Kod/BASLAT.bat` ile Flask’ı aç. GitHub kopyasında `BASLAT.bat` depo kökündedir. Çevrimdışı HTML ve PDF raporu sırasıyla `1-Kod/DEMO_YEDEK/` ve `2-Rapor/` içindedir.
 
 | Süre | Ekran | Konuşma |
 |---|---|---|
@@ -15,6 +15,6 @@ Flask’ı `BASLAT.bat` ile aç. Yanında çevrimdışı HTML ve PDF raporunu ha
 | 05:20–06:00 | Slayt 9 | Gecikmeyi ve snapshot açık ve kapalıyken yazma ölçümlerini karşılaştır. |
 | 06:00–07:00 | Kapanış ve sorular | Beş tekrarı ve sanal makine koşullarının ölçümlere etkisini özetle. |
 
-Canlı deney uzarsa `TESLIM/2-Rapor/Deney-Kanitlari` klasöründe `RAID0_1.txt`, `RAID5_1.txt`, `LVM_1.txt` ve `olcumler.png` dosyalarını aç. Bunların önceden kaydedilmiş gerçek Ubuntu çıktıları olduğunu belirt.
+Canlı demo uzarsa paket içindeki `2-Rapor/Deney-Kanitlari` klasöründen `RAID0_1.txt`, `RAID5_1.txt`, `LVM_1.txt` ve `olcumler.png` dosyalarını aç. Bunlar önceden kaydedilmiş gerçek Ubuntu çıktılarıdır.
 
 Katalog sorularında [fio grafiğini](sonuclar/fio-mib_s.png) aç. RAID 10’da bir üyenin çıkarıldığını, fio sırasında yeni üyenin yeniden kurulduğunu ve deneme sonunda verinin okunduğunu göster. LVM snapshot birleştirmesinde eski bloğun kaynağa döndüğü kaydı aç. [Katalog kanıtları](kanit/depolab-kanit-20261220-090037).

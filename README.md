@@ -6,7 +6,7 @@ Ubuntu’da RAID 0, RAID 1, RAID 5 ve LVM genişletme için beşer tekrar tamaml
 
 ## Hızlı başlangıç
 
-Windows x64 teslim paketinde `BASLAT.bat`, Python 3.13 ve paketle gelen çevrimdışı Flask bağımlılıklarıyla çalışır. GitHub kopyasında aşağıdaki Python kurulum adımlarını izle. `DEMO_YEDEK/SIMULASYON.html` her iki kopyada da Python ve internet gerektirmeden açılır.
+Windows x64 teslim paketini çıkardıktan sonra `1-Kod/BASLAT.bat` dosyasını aç. Başlatıcı Python 3.13 ve paketle gelen çevrimdışı Flask bağımlılıklarını kullanır. GitHub kopyasında aşağıdaki Python kurulum adımlarını izle. Kod klasöründeki `DEMO_YEDEK/SIMULASYON.html` Python ve internet gerektirmeden açılır.
 
 - [Projeyi öğren](PROJEYI_OGREN.md)
 - [Teslim kontrolü](TESLIM_KONTROL.md)
