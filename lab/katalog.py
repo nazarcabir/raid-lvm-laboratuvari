@@ -147,6 +147,18 @@ def equals(actual, expected, message):
         raise RuntimeError(message)
 
 
+def settled(*command, attempts=5):
+    """Run a command that needs exclusive access after udev's post-write blkid probe has closed the device."""
+    for attempt in range(attempts):
+        run("udevadm", "settle")
+        try:
+            return run(*command)
+        except subprocess.CalledProcessError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(1)
+
+
 def raid(roots, output, level, trial):
     count = {0: 2, 1: 2, 5: 3, 10: 4}[level]
     tag = f"raid{level}-{trial}"
@@ -160,7 +172,7 @@ def raid(roots, output, level, trial):
         layout = ["--layout=n2"] if level == 10 else []
         record(trace, "mdadm", "--create", name, "--metadata=1.2", "--homehost=any",
                f"--level={level}", f"--raid-devices={count}", *layout, "--run", *members)
-        resources.callback(run, "mdadm", "--stop", name)
+        resources.callback(settled, "mdadm", "--stop", name)
         run("udevadm", "settle")
         md = Path("/sys/block", Path(name).resolve().name)
         equals({str(Path("/dev", p.name)) for p in (md / "slaves").iterdir()}, set(members), "RAID members differ")
@@ -216,7 +228,7 @@ def snapshot(roots, output, trial):
         lvm = ["--devices", device, "--config", "backup { backup=0 archive=0 }"]
         run("pvcreate", *lvm, device)
         run("vgcreate", *lvm, vg, device)
-        resources.callback(run, "vgremove", "-f", *lvm, vg)
+        resources.callback(settled, "vgremove", "-f", *lvm, vg)
         run("lvcreate", *lvm, "-L", "384m", "-n", "origin", vg)
         origin = f"/dev/{vg}/origin"
         copy = f"/dev/{vg}/old"
@@ -236,10 +248,23 @@ def snapshot(roots, output, trial):
             raise RuntimeError("Snapshot COW usage invalid")
         record(trace, "lvs", *lvm, "-o", "lv_name,origin,lv_size,data_percent,lv_attr", vg)
         record(trace, "echo", "Origin B; snapshot A. Both blocks verified.")
+        # A udev probe opening the origin right after a write would defer the merge to the next activation.
+        run("udevadm", "settle")
         record(trace, "lvconvert", *lvm, "--merge", copy)
-        volumes = run("lvs", *lvm, "--noheadings", "-o", "lv_name", vg).split()
-        if volumes != ["origin"]:
-            raise RuntimeError(f"Snapshot merge did not complete: {volumes}")
+        refreshed = [float("-inf")]
+        def merged():
+            if run("lvs", *lvm, "--noheadings", "-o", "lv_name", vg).split() == ["origin"]:
+                return True
+            # Deferred merge: reload the closed origin so the merge starts now, then at most every 10 s.
+            if time.monotonic() - refreshed[0] >= 10:
+                run("udevadm", "settle")
+                run("lvchange", *lvm, "--refresh", f"{vg}/origin")
+                refreshed[0] = time.monotonic()
+            return False
+        try:
+            wait_for(merged, 60)
+        except RuntimeError:
+            raise RuntimeError("Snapshot merge did not complete") from None
         equals(read_marker(origin), a, "Snapshot merge did not restore origin data")
         record(trace, "echo", "Snapshot merged; origin block A restored and verified.")
         if not trial % 2:
